@@ -121,10 +121,10 @@ export const staticApi = {
     return { ...chapter, textbook, words };
   },
 
-  addWord: async (chapterId, word) => {
+  addWord: async (chapterId, word, options = {}) => {
     const chapter = await store.getChapterRow(chapterId);
     if (!chapter) throw new Error("章节不存在");
-    return store.addWordToChapter(chapter.book_id, chapterId, word);
+    return store.addWordToChapter(chapter.book_id, chapterId, word, options);
   },
 
   removeWord: (chapterId, wordId) => store.removeWordFromChapter(chapterId, wordId),

@@ -55,7 +55,10 @@ export const serverApi = {
   },
 
   getChapter: (id) => request('GET', `/api/chapters/${id}`),
-  addWord: (chapterId, word) => request('POST', `/api/chapters/${chapterId}/words`, { word }),
+  addWord: (chapterId, word, options = {}) => request('POST', `/api/chapters/${chapterId}/words`, {
+    word,
+    after_word_id: options.afterWordId ?? null,
+  }),
   removeWord: (chapterId, wordId) => request('DELETE', `/api/chapters/${chapterId}/words/${wordId}`),
   listWords: (bookId, params = {}) => {
     const query = new URLSearchParams(params).toString();

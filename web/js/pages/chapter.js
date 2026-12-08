@@ -1,14 +1,14 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261125-2';
+import { api } from '../api.js?v=20261208-1';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261125-2';
+import { navigate } from '../app.js?v=20261208-1';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261125-2';
+         immediateAudioUrl } from '../audio.js?v=20261208-1';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261125-2';
-import { onUnmount } from '../lifecycle.js?v=20261125-2';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261208-1';
+import { onUnmount } from '../lifecycle.js?v=20261208-1';
 
 const state = {
   words: [],
@@ -54,6 +54,50 @@ export async function render(root, chapterId) {
     state.renderLimit = RENDER_STEP;
     draw();
   });
+
+  async function addWordAt(value, afterWord) {
+    const created = await api.addWord(chapter.id, value, {
+      afterWordId: afterWord ? afterWord.id : null,
+    });
+    const fresh = await api.getChapter(chapter.id);
+    state.words = fresh.words || [];
+    draw();
+    toast('已添加到指定位置', 'ok');
+    enrichAll();
+    return created;
+  }
+
+  function openAddWordDialog({ afterWord = null, beforeWord = null } = {}) {
+    const input = el('input', {
+      type: 'text',
+      placeholder: '输入单词，例如 environment',
+      autofocus: true,
+    });
+    const location = afterWord && beforeWord
+      ? `在 ${afterWord.display || afterWord.lemma} 与 ${beforeWord.display || beforeWord.lemma} 之间`
+      : '添加到本章末尾';
+    modal({
+      title: '添加单词',
+      body: el('div', { class: 'insert-word-form' }, [
+        el('div', { class: 'small muted', text: location }),
+        input,
+      ]),
+      actions: [{
+        label: '插入', kind: 'primary',
+        onClick: async () => {
+          const value = input.value.trim();
+          if (!value) return false;
+          try {
+            await addWordAt(value, afterWord);
+          } catch (err) {
+            toast(err.message, 'err');
+            return false;
+          }
+          return true;
+        },
+      }],
+    });
+  }
 
   function visibleWords() {
     let words = state.words.slice();
@@ -160,6 +204,20 @@ export async function render(root, chapterId) {
     return row;
   }
 
+  function makeInsertBetween(afterWord, beforeWord) {
+    return el('div', { class: 'word-insert-row' }, [
+      el('span', { class: 'word-insert-line', 'aria-hidden': 'true' }),
+      el('button', {
+        class: 'word-insert-btn',
+        title: `在 ${afterWord.display || afterWord.lemma} 与 ${beforeWord.display || beforeWord.lemma} 之间添加单词`,
+        'aria-label': `在 ${afterWord.display || afterWord.lemma} 与 ${beforeWord.display || beforeWord.lemma} 之间添加单词`,
+        text: '+',
+        onclick: () => openAddWordDialog({ afterWord, beforeWord }),
+      }),
+      el('span', { class: 'word-insert-line', 'aria-hidden': 'true' }),
+    ]);
+  }
+
   const rowById = new Map();
   let visibleNow = [];
   let footer = null;
@@ -168,8 +226,14 @@ export async function render(root, chapterId) {
   /** 渲染 [from, state.renderLimit) 区间的行，并登记到 rowById。 */
   function renderChunk(from) {
     const slice = visibleNow.slice(from, state.renderLimit);
-    const nodes = slice.map(makeRow);
-    slice.forEach((word, index) => rowById.set(word.id, nodes[index]));
+    const rows = slice.map(makeRow);
+    slice.forEach((word, index) => rowById.set(word.id, rows[index]));
+    const nodes = [];
+    slice.forEach((word, index) => {
+      nodes.push(rows[index]);
+      const next = visibleNow[from + index + 1];
+      if (next) nodes.push(makeInsertBetween(word, next));
+    });
     return nodes;
   }
 
@@ -633,7 +697,10 @@ export async function render(root, chapterId) {
   mount(root,
     el('div', { class: 'crumbs' }, [
       el('a', { href: '#/', text: '首页' }), ' / ',
-      el('a', { href: `#/book/${chapter.textbook_id}`, text: book.title || '单词书' }), ' / ', chapter.title,
+      el('a', {
+        href: `#/book/${chapter.textbook_id || chapter.book_id || book.id}`,
+        text: book.title || '单词书',
+      }), ' / ', chapter.title,
     ]),
     el('div', { class: 'page-head' }, [
       el('div', {}, [
@@ -647,27 +714,11 @@ export async function render(root, chapterId) {
         el('button', {
           class: 'btn primary small', text: '+ 添加单词',
           onclick: () => {
-            const input = el('input', { type: 'text', placeholder: '输入单词，例如 environment' });
-            modal({
-              title: '添加单词到本章', body: input,
-              actions: [{
-                label: '添加', kind: 'primary',
-                onClick: async () => {
-                  const value = input.value.trim();
-                  if (!value) return false;
-                  try {
-                    const word = await api.addWord(chapter.id, value);
-                    word.chapter_count = 1;
-                    word.chapter_pages = [];
-                    state.words.push(word);
-                    draw();
-                    toast('已添加', 'ok');
-                    enrichAll();
-                  } catch (err) { toast(err.message, 'err'); }
-                  return true;
-                },
-              }],
-            });
+            const lastWord = state.words
+              .slice()
+              .sort((a, b) => (a.chapter_ordinal || 0) - (b.chapter_ordinal || 0))
+              .at(-1);
+            openAddWordDialog({ afterWord: lastWord || null });
           },
         }),
       ]),

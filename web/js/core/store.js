@@ -322,17 +322,38 @@ export async function listBookWords(bookId) {
   });
 }
 
-export async function addWordToChapter(bookId, chapterId, word) {
+export async function addWordToChapter(bookId, chapterId, word, { afterWordId = null } = {}) {
   const lemma = word.trim().toLowerCase();
   const row = await upsertWord(bookId, { lemma, display: lemma, in_dict: 0 });
-  const existing = await withStore("links", "readonly",
-    (store) => requestToPromise(store.index("chapter_id").getAll(chapterId)));
-  if (!existing.some((link) => link.word_id === row.id)) {
-    await withStore("links", "readwrite", (store) => requestToPromise(
-      store.add({ chapter_id: chapterId, word_id: row.id, count: 0, pages: [], forms: {}, ordinal: 0 }),
-    ));
+  const existing = await withStore("links", "readonly", (store) =>
+    requestToPromise(store.index("chapter_id").getAll(chapterId)));
+  const ordered = existing
+    .slice()
+    .sort((a, b) => (a.ordinal || 0) - (b.ordinal || 0) || (a.id || 0) - (b.id || 0));
+  const current = ordered.find((link) => link.word_id === row.id);
+  const withoutCurrent = ordered.filter((link) => link.word_id !== row.id);
+  let insertAt = withoutCurrent.length;
+  if (afterWordId !== null && afterWordId !== undefined) {
+    const target = withoutCurrent.findIndex((link) => link.word_id === Number(afterWordId));
+    if (target < 0) throw new Error("插入位置不存在，请刷新后重试");
+    insertAt = target + 1;
   }
-  return wordApi(row);
+  const newLink = current || {
+    chapter_id: chapterId,
+    word_id: row.id,
+    count: 1,
+    pages: [],
+    forms: {},
+  };
+  withoutCurrent.splice(insertAt, 0, newLink);
+  await replaceLinks(chapterId, withoutCurrent.map((link, index) => ({
+    word_id: link.word_id,
+    count: link.count || 1,
+    pages: link.pages || [],
+    forms: link.forms || {},
+    ordinal: index + 1,
+  })));
+  return wordApi(row, { chapter_ordinal: insertAt + 1 });
 }
 
 export async function removeWordFromChapter(chapterId, wordId) {
