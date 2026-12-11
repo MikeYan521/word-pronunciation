@@ -1,14 +1,14 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261208-1';
+import { api } from '../api.js?v=20261211-1';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261208-1';
+import { navigate } from '../app.js?v=20261211-1';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261208-1';
+         immediateAudioUrl } from '../audio.js?v=20261211-1';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261208-1';
-import { onUnmount } from '../lifecycle.js?v=20261208-1';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261211-1';
+import { onUnmount } from '../lifecycle.js?v=20261211-1';
 
 const state = {
   words: [],
@@ -43,6 +43,7 @@ export async function render(root, chapterId) {
 
   const book = chapter.textbook || {};
   const listHost = el('div', { class: 'word-list' });
+  let searchTimer = null;
 
   const searchInput = el('input', {
     type: 'search',
@@ -51,8 +52,15 @@ export async function render(root, chapterId) {
   });
   searchInput.addEventListener('input', () => {
     state.search = searchInput.value.trim().toLowerCase();
-    state.renderLimit = RENDER_STEP;
-    draw();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => jumpToSearchWord(state.search), 160);
+  });
+  searchInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      clearTimeout(searchTimer);
+      jumpToSearchWord(searchInput.value.trim().toLowerCase());
+    }
   });
 
   async function addWordAt(value, afterWord) {
@@ -61,7 +69,13 @@ export async function render(root, chapterId) {
     });
     const fresh = await api.getChapter(chapter.id);
     state.words = fresh.words || [];
+    const ordered = orderedWords();
+    const insertedIndex = ordered.findIndex((word) => word.id === created.id);
+    if (insertedIndex >= 0) {
+      state.renderLimit = Math.max(state.renderLimit, insertedIndex + 1);
+    }
     draw();
+    focusWordAfterRender(created.id, true);
     toast('已添加到指定位置', 'ok');
     enrichAll();
     return created;
@@ -101,17 +115,22 @@ export async function render(root, chapterId) {
 
   function visibleWords() {
     let words = state.words.slice();
-    if (state.search) {
-      words = words.filter((w) => w.lemma.includes(state.search) || (w.meaning_cn || '').includes(state.search));
-    }
     if (state.filter === 'todo') words = words.filter((w) => !w.mastered);
     if (state.filter === 'fav') words = words.filter((w) => w.favorite);
     if (state.filter === 'nofav') words = words.filter((w) => !w.favorite);
     if (state.sort === 'alpha') words.sort((a, b) => a.lemma.localeCompare(b.lemma));
     else if (state.sort === 'recent') words.sort((a, b) => (a.chapter_pages?.[0] || 0) - (b.chapter_pages?.[0] || 0));
-    else if (state.sort === 'original') words.sort((a, b) => (a.chapter_ordinal || 0) - (b.chapter_ordinal || 0));
+    else if (state.sort === 'original') {
+      words.sort((a, b) => (a.chapter_ordinal || 0) - (b.chapter_ordinal || 0) || a.id - b.id);
+    }
     else words.sort((a, b) => (b.chapter_count || 0) - (a.chapter_count || 0) || a.lemma.localeCompare(b.lemma));
     return words;
+  }
+
+  function orderedWords() {
+    return state.words
+      .slice()
+      .sort((a, b) => (a.chapter_ordinal || 0) - (b.chapter_ordinal || 0) || a.id - b.id);
   }
 
   function makeRow(word) {
@@ -283,6 +302,44 @@ export async function render(root, chapterId) {
     mount(listHost, ...nodes);
     updateFooter();
     if (loopReady) applyLoopHighlight(false);
+  }
+
+  let rowHighlightTimer = null;
+
+  function focusWordAfterRender(wordId, isInsertion = false) {
+    clearTimeout(rowHighlightTimer);
+    document.querySelectorAll('.word-row.search-target').forEach((row) => {
+      row.classList.remove('search-target');
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const row = rowById.get(wordId);
+      if (!row) return;
+      row.classList.add('search-target');
+      row.scrollIntoView({ block: 'center', behavior: 'auto' });
+      rowHighlightTimer = setTimeout(() => row.classList.remove('search-target'), isInsertion ? 2600 : 3600);
+    }));
+  }
+
+  function jumpToSearchWord(rawQuery) {
+    const query = String(rawQuery || '').trim().toLowerCase();
+    state.search = query;
+    if (!query) {
+      document.querySelectorAll('.word-row.search-target').forEach((row) => {
+        row.classList.remove('search-target');
+      });
+      return;
+    }
+    const index = visibleNow.findIndex((word) =>
+      (word.display || word.lemma || '').toLowerCase().includes(query)
+      || String(word.lemma || '').toLowerCase().includes(query)
+      || String(word.meaning_cn || '').toLowerCase().includes(query));
+    if (index < 0) return;
+    const target = visibleNow[index];
+    if (index >= state.renderLimit) {
+      state.renderLimit = Math.min(visibleNow.length, index + 1);
+      draw();
+    }
+    focusWordAfterRender(target.id, false);
   }
 
   /** Replace only the rows whose data changed (keeps scroll position). */
@@ -714,10 +771,7 @@ export async function render(root, chapterId) {
         el('button', {
           class: 'btn primary small', text: '+ 添加单词',
           onclick: () => {
-            const lastWord = state.words
-              .slice()
-              .sort((a, b) => (a.chapter_ordinal || 0) - (b.chapter_ordinal || 0))
-              .at(-1);
+            const lastWord = orderedWords().at(-1);
             openAddWordDialog({ afterWord: lastWord || null });
           },
         }),
