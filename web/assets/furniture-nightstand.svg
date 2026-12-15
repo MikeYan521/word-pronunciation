@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 380">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4c281"/><stop offset=".48" stop-color="#d58e4f"/><stop offset="1" stop-color="#a9653b"/>
+    </linearGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#fff8b5" stop-opacity=".94"/><stop offset=".48" stop-color="#ffd877" stop-opacity=".36"/><stop offset="1" stop-color="#ffd877" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-45%" y="-25%" width="190%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#6e432f" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="32" y="187" width="126" height="166" rx="13" fill="url(#wood)" stroke="#925632" stroke-width="6"/>
+    <rect x="47" y="203" width="96" height="55" rx="7" fill="#c4824d" stroke="#94562f" stroke-width="4"/>
+    <rect x="47" y="269" width="96" height="64" rx="7" fill="#c4824d" stroke="#94562f" stroke-width="4"/>
+    <circle cx="95" cy="230" r="6" fill="#f2cb82"/><circle cx="95" cy="300" r="6" fill="#f2cb82"/>
+    <rect x="88" y="157" width="10" height="42" rx="5" fill="#b7854b"/>
+    <circle cx="94" cy="128" r="96" fill="url(#lampGlow)"/>
+    <path d="M39 162 H151 L137 104 H53 Z" fill="#f9d975" stroke="#b28743" stroke-width="5"/>
+    <path d="M94 55 L110 89 L148 94 L119 118 L128 156 L94 137 L60 156 L69 118 L40 94 L78 89 Z" fill="#ffe88c" stroke="#b58a43" stroke-width="5"/>
+    <rect x="72" y="155" width="44" height="13" rx="6" fill="#88684a"/>
+  </g>
+</svg>

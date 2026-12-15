@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310">
+  <defs>
+    <radialGradient id="rug" cx=".48" cy=".36" r=".68">
+      <stop offset="0" stop-color="#fff8ed"/>
+      <stop offset=".68" stop-color="#f2d9ca"/>
+      <stop offset="1" stop-color="#dea99a"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="190%">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#704630" flood-opacity=".24"/>
+    </filter>
+    <clipPath id="rugClip"><ellipse cx="450" cy="160" rx="421" ry="124"/></clipPath>
+  </defs>
+  <g filter="url(#shadow)">
+    <ellipse cx="450" cy="164" rx="430" ry="132" fill="url(#rug)" stroke="#c49682" stroke-width="8"/>
+    <ellipse cx="450" cy="160" rx="400" ry="115" fill="none" stroke="#e8c7b8" stroke-width="11"/>
+    <ellipse cx="450" cy="160" rx="367" ry="98" fill="none" stroke="#fff2e7" stroke-width="6"/>
+    <g clip-path="url(#rugClip)" opacity=".58" fill="#dab09f">
+      <ellipse cx="168" cy="176" rx="34" ry="25"/><circle cx="136" cy="153" r="13"/><circle cx="158" cy="139" r="13"/><circle cx="183" cy="141" r="13"/><circle cx="202" cy="154" r="12"/>
+      <ellipse cx="713" cy="143" rx="31" ry="23"/><circle cx="687" cy="123" r="11"/><circle cx="707" cy="115" r="11"/><circle cx="727" cy="117" r="11"/><circle cx="744" cy="128" r="10"/>
+      <path d="M338 181 C357 153 380 151 399 179 C417 152 445 153 460 181 C437 207 417 204 399 189 C380 205 359 203 338 181 Z"/>
+    </g>
+    <path d="M115 232 Q244 280 383 274 M555 279 Q700 270 791 225" fill="none" stroke="#d6aa99" stroke-width="6" stroke-linecap="round" opacity=".62"/>
+  </g>
+</svg>

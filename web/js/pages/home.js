@@ -1,6 +1,6 @@
-import { api } from '../api.js?v=20261215-2';
+import { api } from '../api.js?v=20261215-3';
 import { el, mount, toast, progressBar, loadingCard, confirmDialog } from '../ui.js';
-import { navigate } from '../app.js?v=20261215-2';
+import { navigate } from '../app.js?v=20261215-3';
 
 function bookCard(book, onChange) {
   const learned = book.learned_count || 0;

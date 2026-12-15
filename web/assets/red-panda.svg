@@ -1,76 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 450" role="img" aria-labelledby="title desc">
+  <title id="title">抱着英语书的可爱小熊猫</title>
+  <desc id="desc">一只圆滚滚、微笑着的小熊猫坐在地毯上，双手抱着一本打开的蓝色英语书。</desc>
   <defs>
-    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#df7b3e"/>
-      <stop offset=".55" stop-color="#c85d32"/>
-      <stop offset="1" stop-color="#a4472e"/>
+    <linearGradient id="orange" x1=".18" y1=".02" x2=".84" y2=".98">
+      <stop offset="0" stop-color="#ffb35f"/>
+      <stop offset=".36" stop-color="#ef823f"/>
+      <stop offset=".75" stop-color="#cf6133"/>
+      <stop offset="1" stop-color="#a84429"/>
     </linearGradient>
-    <linearGradient id="darkFur" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#704536"/>
-      <stop offset="1" stop-color="#3e2c29"/>
+    <linearGradient id="orangeSoft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc777"/>
+      <stop offset=".6" stop-color="#f18b47"/>
+      <stop offset="1" stop-color="#d56535"/>
     </linearGradient>
-    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset="1" stop-color="#edd9c3"/>
+    <linearGradient id="cream" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#fffef8"/>
+      <stop offset=".55" stop-color="#fff3df"/>
+      <stop offset="1" stop-color="#efcfb0"/>
     </linearGradient>
-    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e68443"/>
-      <stop offset="1" stop-color="#b65131"/>
+    <linearGradient id="brown" x1=".1" y1=".05" x2=".9" y2=".95">
+      <stop offset="0" stop-color="#8f5d47"/>
+      <stop offset=".42" stop-color="#674235"/>
+      <stop offset="1" stop-color="#3d2b2b"/>
     </linearGradient>
+    <linearGradient id="brownLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ad7659"/>
+      <stop offset="1" stop-color="#684337"/>
+    </linearGradient>
+    <linearGradient id="tail" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#ffb25e"/>
+      <stop offset=".48" stop-color="#ec7c3e"/>
+      <stop offset="1" stop-color="#b8492a"/>
+    </linearGradient>
+    <linearGradient id="innerEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e9"/>
+      <stop offset=".65" stop-color="#efc9a8"/>
+      <stop offset="1" stop-color="#b95a37"/>
+    </linearGradient>
+    <linearGradient id="book" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#89bff1"/>
+      <stop offset=".5" stop-color="#5793d3"/>
+      <stop offset="1" stop-color="#3569b4"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffef8"/>
+      <stop offset="1" stop-color="#f0dfc9"/>
+    </linearGradient>
+    <radialGradient id="eye" cx=".42" cy=".34" r=".68">
+      <stop offset="0" stop-color="#9a5c3d"/>
+      <stop offset=".42" stop-color="#4f302a"/>
+      <stop offset="1" stop-color="#211a1d"/>
+    </radialGradient>
+    <radialGradient id="blush">
+      <stop offset="0" stop-color="#ef827b" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ef827b" stop-opacity="0"/>
+    </radialGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5b3429" flood-opacity=".24"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5d3228" flood-opacity=".25"/>
     </filter>
+    <filter id="bookShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#382725" flood-opacity=".22"/>
+    </filter>
+    <filter id="softTexture" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .38  0 0 0 0 .2  0 0 0 0 .12  0 0 0 .09 0" result="tone"/>
+      <feBlend in="SourceGraphic" in2="tone" mode="multiply"/>
+    </filter>
+    <clipPath id="tailClip">
+      <path d="M338 317 C392 363 467 350 490 301 C508 260 491 216 456 211 C426 207 404 226 405 251 C406 273 431 286 451 274 C466 301 437 325 402 305 C382 293 365 274 352 255 Z"/>
+    </clipPath>
+    <clipPath id="headClip">
+      <path d="M98 196 C98 126 145 80 260 76 C375 80 422 126 422 196 C422 269 356 319 260 320 C164 319 98 269 98 196 Z"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <path d="M145 282 C112 329 122 390 171 413 C213 432 304 431 348 412 C400 390 407 330 365 279 C325 255 186 255 145 282 Z"/>
+    </clipPath>
   </defs>
-  <ellipse cx="182" cy="333" rx="117" ry="19" fill="#4d2d25" opacity=".18"/>
-  <g filter="url(#shadow)" stroke="#51342c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Striped tail -->
-    <path d="M252 260 C325 272 340 205 303 178 C275 157 245 185 257 213 C265 232 284 229 287 217" fill="url(#tail)"/>
-    <path d="M274 174 C293 170 316 181 326 197" fill="none" stroke="#f6d9bd" stroke-width="17"/>
-    <path d="M288 207 C305 210 324 224 331 243" fill="none" stroke="#f4d1b4" stroke-width="18"/>
-    <path d="M270 270 C289 265 310 271 323 280" fill="none" stroke="#713c31" stroke-width="19"/>
 
-    <!-- Body and feet -->
-    <ellipse cx="178" cy="260" rx="82" ry="77" fill="url(#darkFur)"/>
-    <ellipse cx="178" cy="263" rx="50" ry="56" fill="#8a5340"/>
-    <ellipse cx="117" cy="303" rx="37" ry="27" fill="#4c3330"/>
-    <ellipse cx="238" cy="303" rx="37" ry="27" fill="#4c3330"/>
-    <path d="M123 290 Q118 315 137 325 Q151 319 148 293Z" fill="#5a3932" stroke="none"/>
-    <path d="M232 290 Q237 315 218 325 Q204 319 207 293Z" fill="#5a3932" stroke="none"/>
+  <ellipse cx="260" cy="414" rx="176" ry="23" fill="#63352c" opacity=".2"/>
+  <ellipse cx="260" cy="412" rx="138" ry="14" fill="#4e2b29" opacity=".14"/>
 
-    <!-- Ears -->
-    <path d="M84 105 Q52 91 40 51 Q79 45 112 76Z" fill="url(#fur)"/>
-    <path d="M87 91 Q65 80 57 62 Q78 62 99 79Z" fill="url(#cream)" stroke="none"/>
-    <path d="M270 105 Q302 89 318 50 Q279 45 246 77Z" fill="url(#fur)"/>
-    <path d="M267 91 Q289 79 300 62 Q278 62 256 79Z" fill="url(#cream)" stroke="none"/>
-
-    <!-- Arms -->
-    <path d="M111 217 Q88 247 112 271 Q134 270 149 242" fill="#674033"/>
-    <path d="M245 217 Q267 248 243 271 Q221 270 206 242" fill="#674033"/>
-    <path d="M116 249 Q125 240 136 249" fill="none" stroke="#332526" stroke-width="5"/>
-    <path d="M239 249 Q229 240 218 249" fill="none" stroke="#332526" stroke-width="5"/>
-
-    <!-- Head -->
-    <path d="M58 148 C61 87 104 59 177 59 C251 59 296 88 298 148 C301 206 253 241 177 241 C101 241 56 207 58 148Z" fill="url(#fur)"/>
-    <path d="M82 111 C103 77 137 72 158 92 C140 111 110 124 82 111Z" fill="#f7e5d0" stroke="none"/>
-    <path d="M272 111 C252 76 216 72 196 92 C214 112 244 124 272 111Z" fill="#f7e5d0" stroke="none"/>
-    <path d="M110 110 Q177 143 246 109 Q259 157 228 193 Q204 218 177 219 Q150 218 126 194 Q96 158 110 110Z" fill="url(#cream)" stroke="none"/>
-    <path d="M128 102 Q151 80 177 100 Q204 80 231 102 Q216 116 197 107 Q177 120 157 107 Q138 116 128 102Z" fill="#c85c32" stroke="none"/>
-
-    <!-- Eyes and expression -->
-    <ellipse cx="142" cy="143" rx="12" ry="16" fill="#2e2424" stroke="none"/>
-    <ellipse cx="212" cy="143" rx="12" ry="16" fill="#2e2424" stroke="none"/>
-    <circle cx="146" cy="137" r="4.5" fill="#fff" stroke="none"/>
-    <circle cx="216" cy="137" r="4.5" fill="#fff" stroke="none"/>
-    <circle cx="139" cy="149" r="2.6" fill="#fff" stroke="none"/>
-    <circle cx="209" cy="149" r="2.6" fill="#fff" stroke="none"/>
-    <ellipse cx="104" cy="175" rx="15" ry="8" fill="#e99582" opacity=".58" stroke="none"/>
-    <ellipse cx="251" cy="175" rx="15" ry="8" fill="#e99582" opacity=".58" stroke="none"/>
-    <path d="M163 158 Q177 170 192 158 Q188 181 177 181 Q167 180 163 158Z" fill="#3d2b2a" stroke="none"/>
-    <path d="M160 188 Q177 207 195 188 Q177 222 160 188Z" fill="#763b38" stroke="none"/>
-    <path d="M170 204 Q177 211 184 204 Q180 216 174 216Z" fill="#e98d86" stroke="none"/>
-    <path d="M177 181 Q174 190 164 192M177 181 Q181 190 191 192" fill="none" stroke="#51362f" stroke-width="4"/>
-    <g fill="#f7e6d2" opacity=".85" stroke="none">
-      <circle cx="91" cy="132" r="3"/><circle cx="99" cy="122" r="2.5"/><circle cx="263" cy="132" r="3"/><circle cx="255" cy="122" r="2.5"/>
+  <g filter="url(#shadow)" stroke="#6a4034" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Soft curling striped tail -->
+    <path d="M338 317 C392 363 467 350 490 301 C508 260 491 216 456 211 C426 207 404 226 405 251 C406 273 431 286 451 274 C466 301 437 325 402 305 C382 293 365 274 352 255 Z" fill="url(#tail)"/>
+    <g clip-path="url(#tailClip)" stroke="none">
+      <path d="M400 226 C424 205 456 205 480 224 L479 244 C456 225 430 224 404 244 Z" fill="#fae2c5"/>
+      <path d="M447 264 C464 246 487 242 505 253 L497 275 C484 266 469 269 455 284 Z" fill="#fae2c5"/>
+      <path d="M380 300 C407 311 429 328 445 348 L425 367 C411 345 389 331 366 326 Z" fill="#824a3b"/>
+      <path d="M389 239 C413 220 440 219 464 230" fill="none" stroke="#ffe1b9" stroke-width="6" opacity=".36"/>
+      <path d="M365 318 C397 344 439 347 468 327" fill="none" stroke="#8b3b2a" stroke-width="9" opacity=".15"/>
     </g>
+    <path d="M338 317 C392 363 467 350 490 301 C508 260 491 216 456 211 C426 207 404 226 405 251 C406 273 431 286 451 274 C466 301 437 325 402 305 C382 293 365 274 352 255 Z" fill="none"/>
+
+    <!-- Plump seated body -->
+    <path d="M145 282 C112 329 122 390 171 413 C213 432 304 431 348 412 C400 390 407 330 365 279 C325 255 186 255 145 282 Z" fill="url(#brown)"/>
+    <g clip-path="url(#bodyClip)" stroke="none">
+      <ellipse cx="168" cy="374" rx="57" ry="55" fill="url(#brownLight)" opacity=".7"/>
+      <ellipse cx="351" cy="374" rx="57" ry="55" fill="url(#brownLight)" opacity=".7"/>
+      <path d="M150 344 C137 379 145 408 175 422 C147 413 125 391 122 360 Z" fill="#2c2022" opacity=".42"/>
+      <path d="M371 344 C385 380 376 409 346 422 C375 414 397 390 399 360 Z" fill="#2c2022" opacity=".42"/>
+      <path d="M199 273 C224 264 297 263 323 275 C300 290 224 292 199 273 Z" fill="#b57d61" opacity=".45"/>
+    </g>
+
+    <!-- Little round feet -->
+    <ellipse cx="174" cy="400" rx="53" ry="31" fill="#54382f"/>
+    <ellipse cx="347" cy="400" rx="53" ry="31" fill="#54382f"/>
+    <g fill="#35272a" stroke="none">
+      <ellipse cx="149" cy="406" rx="6.5" ry="7.5"/><ellipse cx="171" cy="412" rx="6.5" ry="7.5"/><ellipse cx="193" cy="406" rx="6.5" ry="7.5"/>
+      <ellipse cx="326" cy="406" rx="6.5" ry="7.5"/><ellipse cx="348" cy="412" rx="6.5" ry="7.5"/><ellipse cx="371" cy="406" rx="6.5" ry="7.5"/>
+    </g>
+    <g fill="none" stroke="#a36c54" stroke-width="3" opacity=".48">
+      <path d="M140 390 Q145 375 161 371"/><path d="M380 390 Q375 375 359 371"/>
+    </g>
+
+    <!-- Rounded ears with warm inner fur -->
+    <path d="M119 132 C92 114 78 83 87 50 C115 52 148 68 170 94 L170 137 Z" fill="url(#orangeSoft)"/>
+    <path d="M140 113 C118 100 105 86 99 70 C118 75 136 85 153 101 Z" fill="url(#innerEar)" stroke="none"/>
+    <path d="M401 132 C428 114 442 83 433 50 C405 52 372 68 350 94 L350 137 Z" fill="url(#orangeSoft)"/>
+    <path d="M380 113 C402 100 415 86 421 70 C402 75 384 85 367 101 Z" fill="url(#innerEar)" stroke="none"/>
+    <g fill="none" stroke="#fff4e3" stroke-width="4" opacity=".88">
+      <path d="M105 70 L112 83 M119 68 L125 81 M132 74 L138 85"/>
+      <path d="M415 70 L408 83 M401 68 L395 81 M388 74 L382 85"/>
+    </g>
+
+    <!-- Open book sitting below the chin -->
+    <g filter="url(#bookShadow)" stroke="#2c4f8d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M260 307 C229 290 191 291 154 307 L139 391 C184 375 224 381 260 407 Z" fill="url(#book)"/>
+      <path d="M260 307 C291 290 329 291 366 307 L381 391 C336 375 296 381 260 407 Z" fill="url(#book)"/>
+      <path d="M260 308 C232 295 198 295 169 304 L158 380 C194 368 228 375 260 397 Z" fill="url(#paper)" stroke="#bca98f" stroke-width="2.6"/>
+      <path d="M260 308 C288 295 322 295 351 304 L362 380 C326 368 292 375 260 397 Z" fill="url(#paper)" stroke="#bca98f" stroke-width="2.6"/>
+      <path d="M260 308 V397" fill="none" stroke="#76583d" stroke-width="4"/>
+      <g fill="none" stroke="#95a4b7" stroke-width="3.3" opacity=".72">
+        <path d="M178 323 Q205 316 232 325"/><path d="M174 338 Q204 331 234 341"/><path d="M171 353 Q202 347 233 357"/>
+        <path d="M288 325 Q315 316 342 323"/><path d="M286 341 Q316 331 346 338"/><path d="M287 357 Q318 347 349 353"/>
+      </g>
+      <g fill="none" stroke="#5d97cf" stroke-width="4" opacity=".8">
+        <path d="M144 387 C185 374 223 380 256 402"/><path d="M376 387 C335 374 297 380 264 402"/>
+      </g>
+      <path d="M273 348 C274 341 283 338 289 343 C295 338 304 342 304 349 C303 357 296 361 289 356 C281 361 274 357 273 348 Z" fill="#edf6ff" stroke="none" opacity=".92"/>
+      <circle cx="280" cy="342" r="3" fill="#edf6ff" stroke="none" opacity=".92"/>
+      <circle cx="288" cy="339" r="3" fill="#edf6ff" stroke="none" opacity=".92"/>
+      <circle cx="297" cy="342" r="3" fill="#edf6ff" stroke="none" opacity=".92"/>
+    </g>
+
+    <!-- Soft arms wrapping around the book -->
+    <path d="M150 297 C116 316 112 354 139 375 C162 392 188 371 196 344 L202 310 L174 289 Z" fill="url(#brown)"/>
+    <path d="M370 297 C404 316 408 354 381 375 C358 392 332 371 324 344 L318 310 L346 289 Z" fill="url(#brown)"/>
+    <path d="M124 323 C131 307 146 298 162 297" fill="none" stroke="#bc8364" stroke-width="7" opacity=".42"/>
+    <path d="M396 323 C389 307 374 298 358 297" fill="none" stroke="#bc8364" stroke-width="7" opacity=".42"/>
+    <path d="M137 369 L144 383 M154 376 L161 390 M383 369 L376 383 M366 376 L359 390" fill="none" stroke="#302326" stroke-width="4"/>
+
+    <!-- Large soft head -->
+    <path d="M98 196 C98 126 145 80 260 76 C375 80 422 126 422 196 C422 269 356 319 260 320 C164 319 98 269 98 196 Z" fill="url(#orange)"/>
+    <g clip-path="url(#headClip)" stroke="none">
+      <ellipse cx="194" cy="118" rx="104" ry="65" fill="#ffc16f" opacity=".42"/>
+      <path d="M104 196 C111 263 166 308 224 317 C157 306 107 262 94 206 Z" fill="#91371f" opacity=".34"/>
+      <path d="M416 196 C409 263 354 308 296 317 C363 306 413 262 426 206 Z" fill="#91371f" opacity=".34"/>
+      <path d="M137 109 C178 81 222 79 260 94 C300 79 345 81 386 111 C343 95 299 98 260 111 C221 98 179 95 137 109 Z" fill="#ffd08f" opacity=".34"/>
+    </g>
+
+    <!-- Natural cream face markings, smooth and rounded -->
+    <g fill="url(#cream)" stroke="none">
+      <ellipse cx="180" cy="139" rx="43" ry="26" transform="rotate(-10 180 139)"/>
+      <ellipse cx="340" cy="139" rx="43" ry="26" transform="rotate(10 340 139)"/>
+      <ellipse cx="149" cy="231" rx="58" ry="44" transform="rotate(14 149 231)"/>
+      <ellipse cx="371" cy="231" rx="58" ry="44" transform="rotate(-14 371 231)"/>
+      <ellipse cx="260" cy="247" rx="70" ry="47"/>
+      <ellipse cx="222" cy="207" rx="31" ry="25"/>
+      <ellipse cx="298" cy="207" rx="31" ry="25"/>
+    </g>
+
+    <!-- Gentle warm shading on the white cheeks -->
+    <g fill="none" stroke="#edcdb0" stroke-width="4" opacity=".55">
+      <path d="M112 232 Q127 264 159 273"/><path d="M408 232 Q393 264 361 273"/>
+    </g>
+
+    <!-- Small glossy eyes with a friendly expression -->
+    <g stroke="none">
+      <ellipse cx="189" cy="199" rx="16" ry="20" fill="url(#eye)"/>
+      <ellipse cx="331" cy="199" rx="16" ry="20" fill="url(#eye)"/>
+      <circle cx="194" cy="192" r="5.5" fill="#fff"/>
+      <circle cx="336" cy="192" r="5.5" fill="#fff"/>
+      <circle cx="184" cy="206" r="2.6" fill="#fff" opacity=".82"/>
+      <circle cx="326" cy="206" r="2.6" fill="#fff" opacity=".82"/>
+      <path d="M173 184 Q188 174 204 183" fill="none" stroke="#82432e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M316 183 Q332 174 347 184" fill="none" stroke="#82432e" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="142" cy="236" rx="25" ry="15" fill="url(#blush)"/>
+      <ellipse cx="378" cy="236" rx="25" ry="15" fill="url(#blush)"/>
+    </g>
+
+    <!-- Tiny nose, soft smile and little tongue -->
+    <path d="M247 228 C251 222 259 221 260 228 C262 221 270 222 274 228 C269 238 263 240 260 236 C257 240 252 238 247 228 Z" fill="#4b3030" stroke="none"/>
+    <path d="M260 238 Q258 246 248 247 M260 238 Q262 246 272 247" fill="none" stroke="#774b40" stroke-width="3.5"/>
+    <path d="M249 249 Q260 260 272 249 Q271 270 260 271 Q250 269 249 249 Z" fill="#dc6a6a" stroke="#824041" stroke-width="2.4"/>
+    <path d="M255 253 Q260 257 265 253" fill="none" stroke="#f3aaa0" stroke-width="2.2" opacity=".75"/>
+
+    <!-- A few delicate fur lines, kept soft and non-spiky -->
+    <g fill="none" stroke-linecap="round" opacity=".58">
+      <path d="M207 112 Q216 124 219 135" stroke="#c6502d" stroke-width="4"/>
+      <path d="M233 106 Q234 121 235 136" stroke="#c6502d" stroke-width="4"/>
+      <path d="M287 106 Q286 121 285 136" stroke="#c6502d" stroke-width="4"/>
+      <path d="M313 112 Q304 124 301 135" stroke="#c6502d" stroke-width="4"/>
+      <path d="M126 133 L111 138" stroke="#ffe6c4" stroke-width="3"/>
+      <path d="M394 133 L409 138" stroke="#ffe6c4" stroke-width="3"/>
+      <path d="M127 264 L140 270" stroke="#ffe5c1" stroke-width="3"/>
+      <path d="M393 264 L380 270" stroke="#ffe5c1" stroke-width="3"/>
+    </g>
+    <path d="M98 196 C98 126 145 80 260 76 C375 80 422 126 422 196" fill="none"/>
   </g>
+
+  <!-- Warm rim light across the top of the head -->
+  <path d="M150 101 C184 79 223 74 260 75 C301 75 343 83 374 104" fill="none" stroke="#ffe0ae" stroke-width="7" stroke-linecap="round" opacity=".26"/>
+  <path d="M165 102 C196 84 225 81 250 82" fill="none" stroke="#fff1d5" stroke-width="4" stroke-linecap="round" opacity=".34"/>
 </svg>

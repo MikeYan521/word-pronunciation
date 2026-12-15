@@ -1,7 +1,16 @@
 // Lightweight pet-game economy and listening progress.
 // Kept separate from word-book storage so existing learning data stays intact.
 
-export const GAME_STORAGE_KEY = "wordbook.game.v1";
+import { GAME_SCHEMA_VERSION, normalizeWorld, strictDefaultWorld } from "../game/schema.js?v=20261215-7";
+import {
+  GAME_STORAGE_KEY,
+  LEGACY_GAME_STORAGE_KEY,
+  readPersistedGame,
+  writePersistedGame,
+} from "../game/persistence.js?v=20261215-7";
+import { advancePetNeeds, applyWorldAction, worldPetView } from "../game/reducer.js?v=20261215-7";
+
+export { GAME_STORAGE_KEY, LEGACY_GAME_STORAGE_KEY };
 
 export const DAILY_TASKS = [
   { id: "words20", kind: "words", target: 20, reward: 10, label: "听 20 个不同单词" },
@@ -37,8 +46,12 @@ function emptyDaily(date) {
   };
 }
 
-function initialState(date) {
+function initialState(date, nowDate = new Date()) {
+  const world = strictDefaultWorld();
+  world.pets[0].name = "小熊猫";
+  world.pets[0].lastUpdated = nowDate.getTime();
   return {
+    schemaVersion: GAME_SCHEMA_VERSION,
     coins: 0,
     streak: 0,
     totalStudySeconds: 0,
@@ -58,6 +71,7 @@ function initialState(date) {
       id: "bedroom",
       ownedFurniture: ["bed", "desk", "chair", "window", "rug"],
     },
+    world,
     history: [],
   };
 }
@@ -84,23 +98,11 @@ export function createGameEngine({
 } = {}) {
   let listeners = new Set();
   let endTimer = null;
+  let actionTimer = null;
   let state;
 
-  function read() {
-    try {
-      const raw = storage?.getItem(GAME_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
   function save() {
-    try {
-      storage?.setItem(GAME_STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      /* localStorage can be unavailable in privacy mode. */
-    }
+    writePersistedGame(storage, state);
   }
 
   function notify() {
@@ -125,8 +127,41 @@ export function createGameEngine({
     return true;
   }
 
+  function syncPetMirror() {
+    const pet = worldPetView(state.world);
+    Object.assign(state.pet, {
+      id: pet.id,
+      name: pet.name,
+      mood: pet.mood,
+      satiety: pet.satiety,
+      energy: pet.energy,
+      bond: pet.bond,
+      action: pet.action,
+    });
+  }
+
+  function clearActionTimer() {
+    if (actionTimer) clearTimeout(actionTimer);
+    actionTimer = null;
+  }
+
+  function scheduleIdleReset() {
+    clearActionTimer();
+    if (state.studying) return;
+    actionTimer = setTimeout(() => {
+      actionTimer = null;
+      if (state.studying) return;
+      state.world = applyWorldAction(state.world, { type: "pet/action", action: "idle" }, now()).state;
+      syncPetMirror();
+      save();
+      notify();
+    }, 3200);
+    actionTimer.unref?.();
+  }
+
   function normalize(raw) {
-    const base = initialState(gameDateKey(now()));
+    const currentDate = now();
+    const base = initialState(gameDateKey(currentDate), currentDate);
     if (!raw || typeof raw !== "object") return base;
     const merged = {
       ...base,
@@ -134,15 +169,23 @@ export function createGameEngine({
       daily: { ...base.daily, ...(raw.daily || {}) },
       pet: { ...base.pet, ...(raw.pet || {}) },
       room: { ...base.room, ...(raw.room || {}) },
+      world: normalizeWorld(raw.world, { pet: { ...base.pet, ...(raw.pet || {}) } }),
       history: Array.isArray(raw.history) ? raw.history.slice(-100) : [],
+      schemaVersion: GAME_SCHEMA_VERSION,
+      studying: false,
     };
     merged.daily.words = Array.isArray(merged.daily.words) ? merged.daily.words : [];
     merged.daily.claimed = Array.isArray(merged.daily.claimed) ? merged.daily.claimed : [];
+    merged.world = advancePetNeeds(merged.world, currentDate.getTime());
+    merged.world = applyWorldAction(merged.world, { type: "pet/action", action: "idle" }, currentDate).state;
+    state = merged;
+    syncPetMirror();
     return merged;
   }
 
-  state = normalize(read());
-  if (ensureToday()) save();
+  const stored = readPersistedGame(storage);
+  state = normalize(stored.value);
+  if (stored.migrated || stored.source !== GAME_STORAGE_KEY || ensureToday()) save();
 
   const api = {
     snapshot() {
@@ -151,6 +194,7 @@ export function createGameEngine({
       const nextLevel = PET_LEVELS.find((item) => item.level === level.level + 1) || null;
       return {
         ...copy(state),
+        world: copy(state.world),
         studying: Boolean(state.studying),
         tasks: DAILY_TASKS.map((task) => {
           const progress = task.kind === "words" ? state.daily.words.length : state.daily.seconds;
@@ -188,6 +232,11 @@ export function createGameEngine({
       state.pet.mood = clamp(state.pet.mood + 0.35);
       state.pet.bond = clamp(state.pet.bond + 0.2);
       state.pet.energy = clamp(state.pet.energy - 0.15);
+      state.world = applyWorldAction(state.world, {
+        type: "pet/adjust",
+        delta: { mood: 0.35, energy: -0.15, bond: 0.2 },
+      }, now()).state;
+      syncPetMirror();
       save();
       notify();
       return this.snapshot(changedDate);
@@ -210,20 +259,12 @@ export function createGameEngine({
     },
 
     interact(kind = "pet") {
-      const actions = {
-        pet: { action: "happy", mood: 4, bond: 2 },
-        feed: { action: "eat", satiety: 12, mood: 2 },
-        play: { action: "play", mood: 8, energy: -6, bond: 3 },
-        rest: { action: "sleep", energy: 12, mood: 1 },
-        read: { action: "read", mood: 3, energy: -2, bond: 2 },
-      };
-      const change = actions[kind] || actions.pet;
-      state.pet.action = change.action;
-      for (const key of ["mood", "satiety", "energy", "bond"]) {
-        if (change[key]) state.pet[key] = clamp(state.pet[key] + change[key]);
-      }
+      const result = applyWorldAction(state.world, { type: "pet/interact", kind }, now());
+      if (result.ok) state.world = result.state;
+      syncPetMirror();
       save();
       notify();
+      scheduleIdleReset();
       return this.snapshot();
     },
 
@@ -232,16 +273,55 @@ export function createGameEngine({
         clearTimeout(endTimer);
         endTimer = null;
       }
+      clearActionTimer();
       state.studying = Boolean(studying);
-      state.pet.action = studying ? "study" : "idle";
+      state.world = applyWorldAction(
+        state.world,
+        { type: "pet/action", action: studying ? "study" : "idle" },
+        now(),
+      ).state;
+      syncPetMirror();
       if (!studying) {
         endTimer = setTimeout(() => {
           endTimer = null;
-          state.pet.action = "idle";
+          state.world = applyWorldAction(state.world, { type: "pet/action", action: "idle" }, now()).state;
+          syncPetMirror();
+          save();
           notify();
         }, 2200);
+        endTimer.unref?.();
       }
+      save();
       notify();
+    },
+
+    moveFurniture(id, x, y) {
+      const result = applyWorldAction(state.world, { type: "furniture/move", id, x, y }, now());
+      if (!result.ok) return { ok: false, message: result.message || "这个位置放不下" };
+      state.world = result.state;
+      save();
+      notify();
+      return { ok: true, state: this.snapshot() };
+    },
+
+    resetRoom() {
+      const result = applyWorldAction(state.world, { type: "furniture/reset" }, now());
+      if (result.ok) state.world = result.state;
+      save();
+      notify();
+      return { ok: true, state: this.snapshot() };
+    },
+
+    setPetPosition(position = {}) {
+      const result = applyWorldAction(
+        state.world,
+        { type: "pet/position", x: position.x, y: position.y },
+        now(),
+      );
+      if (!result.ok) return false;
+      state.world = result.state;
+      save();
+      return true;
     },
 
     subscribe(listener) {
@@ -250,7 +330,10 @@ export function createGameEngine({
     },
 
     reset() {
-      state = initialState(gameDateKey(now()));
+      clearActionTimer();
+      if (endTimer) clearTimeout(endTimer);
+      endTimer = null;
+      state = initialState(gameDateKey(now()), now());
       save();
       notify();
     },

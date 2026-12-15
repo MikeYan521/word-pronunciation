@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 300">
+  <defs>
+    <linearGradient id="cushion" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f9dfca"/><stop offset=".55" stop-color="#edc0a6"/><stop offset="1" stop-color="#c88f79"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#6b412f" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="156" cy="260" rx="128" ry="24" fill="#60382a" opacity=".16"/>
+    <path d="M53 229 C34 165 53 116 88 100 L76 42 C119 50 147 69 170 99 C209 92 246 128 252 187 C265 244 237 282 181 290 C119 299 68 280 53 229 Z" fill="url(#cushion)" stroke="#a36b59" stroke-width="6"/>
+    <path d="M91 101 L111 143 L77 138 Z" fill="#efb9a3" stroke="#a36b59" stroke-width="5"/>
+    <path d="M79 44 L108 95 L136 82 Z" fill="#f1c6b1" stroke="#a36b59" stroke-width="5"/>
+    <path d="M178 104 C204 112 229 137 237 174" fill="none" stroke="#f9dfcf" stroke-width="13" opacity=".55"/>
+    <path d="M102 188 Q118 169 135 186 M158 185 Q179 166 197 188" fill="none" stroke="#996857" stroke-width="7"/>
+    <path d="M138 214 Q153 230 169 212" fill="none" stroke="#996857" stroke-width="6"/>
+    <ellipse cx="108" cy="211" rx="18" ry="10" fill="#ed9b8e" opacity=".38"/><ellipse cx="189" cy="209" rx="18" ry="10" fill="#ed9b8e" opacity=".38"/>
+  </g>
+</svg>

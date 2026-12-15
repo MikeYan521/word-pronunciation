@@ -1,223 +1,458 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">洒满午后阳光的温馨卧室</title>
+  <desc id="desc">有木床、书桌、书架、单人沙发、绿植、地毯和玩具的治愈系卧室场景。</desc>
   <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f9eadc"/>
-      <stop offset=".55" stop-color="#f3dbc8"/>
-      <stop offset="1" stop-color="#eecbb3"/>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9e5ce"/>
+      <stop offset=".52" stop-color="#f5d7bc"/>
+      <stop offset="1" stop-color="#e8bea0"/>
     </linearGradient>
+    <radialGradient id="wallGlow" cx=".31" cy=".22" r=".62">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".8"/>
+      <stop offset=".52" stop-color="#ffe4b6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e1b57d"/>
-      <stop offset="1" stop-color="#c88e55"/>
+      <stop offset="0" stop-color="#d99b5f"/>
+      <stop offset=".5" stop-color="#cd874f"/>
+      <stop offset="1" stop-color="#ad693d"/>
     </linearGradient>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#71bcea"/>
-      <stop offset="1" stop-color="#bfe6f4"/>
-    </linearGradient>
-    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff8e9"/>
-      <stop offset=".5" stop-color="#f5e4cf"/>
-      <stop offset="1" stop-color="#fff8e9"/>
+      <stop offset="0" stop-color="#5fb5e9"/>
+      <stop offset=".58" stop-color="#a5d9f1"/>
+      <stop offset="1" stop-color="#e2f3ed"/>
     </linearGradient>
     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d99d5d"/>
-      <stop offset="1" stop-color="#b8733c"/>
+      <stop offset="0" stop-color="#e5aa66"/>
+      <stop offset=".42" stop-color="#c98245"/>
+      <stop offset="1" stop-color="#9d5e34"/>
     </linearGradient>
-    <linearGradient id="quilt" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#abcbe3"/>
-      <stop offset="1" stop-color="#789fc6"/>
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4c281"/>
+      <stop offset=".46" stop-color="#dc9653"/>
+      <stop offset="1" stop-color="#b56d3e"/>
     </linearGradient>
-    <linearGradient id="rug" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff3e6"/>
-      <stop offset="1" stop-color="#efcdbb"/>
+    <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9683e"/>
+      <stop offset="1" stop-color="#75442e"/>
     </linearGradient>
-    <radialGradient id="sunGlow">
-      <stop offset="0" stop-color="#fff4ad" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#fff4ad" stop-opacity="0"/>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffaf1"/>
+      <stop offset=".24" stop-color="#f5e4d0"/>
+      <stop offset=".5" stop-color="#fff9ed"/>
+      <stop offset=".76" stop-color="#edd6bd"/>
+      <stop offset="1" stop-color="#fff8eb"/>
+    </linearGradient>
+    <linearGradient id="bedQuilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8d7ec"/>
+      <stop offset=".48" stop-color="#8ab3d1"/>
+      <stop offset="1" stop-color="#668daf"/>
+    </linearGradient>
+    <linearGradient id="bedFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7995d"/>
+      <stop offset=".52" stop-color="#b67343"/>
+      <stop offset="1" stop-color="#885032"/>
+    </linearGradient>
+    <radialGradient id="rug" x1=".48" y1=".36" r=".66">
+      <stop offset="0" stop-color="#fff4e7"/>
+      <stop offset=".7" stop-color="#f2d7c7"/>
+      <stop offset="1" stop-color="#dfb6a6"/>
     </radialGradient>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#754b37" flood-opacity=".18"/>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff6af" stop-opacity=".98"/>
+      <stop offset=".36" stop-color="#ffe58b" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffe58b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#fff8b5" stop-opacity=".9"/>
+      <stop offset=".48" stop-color="#ffd877" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffd877" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cushion" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f9dfca"/>
+      <stop offset=".55" stop-color="#edc0a6"/>
+      <stop offset="1" stop-color="#c88f79"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fbd75"/>
+      <stop offset=".6" stop-color="#6b9e5c"/>
+      <stop offset="1" stop-color="#477a48"/>
+    </linearGradient>
+    <linearGradient id="greenDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d9e62"/>
+      <stop offset="1" stop-color="#346446"/>
+    </linearGradient>
+    <filter id="shadowLarge" x="-30%" y="-30%" width="170%" height="190%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#6e432e" flood-opacity=".25"/>
     </filter>
-    <filter id="tiny" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#754b37" flood-opacity=".16"/>
+    <filter id="shadowMedium" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#72472e" flood-opacity=".22"/>
     </filter>
+    <filter id="shadowSmall" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#76492f" flood-opacity=".2"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="19" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="
+        0 0 0 0 0.36
+        0 0 0 0 0.21
+        0 0 0 0 0.13
+        0 0 0 .12 0"/>
+    </filter>
+    <filter id="painterly">
+      <feTurbulence type="fractalNoise" baseFrequency=".025 .11" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="windowClip">
+      <rect x="254" y="105" width="494" height="397" rx="8"/>
+    </clipPath>
+    <clipPath id="rugClip">
+      <ellipse cx="798" cy="820" rx="440" ry="137"/>
+    </clipPath>
+    <clipPath id="quiltClip">
+      <path d="M1182 649 Q1334 624 1522 639 L1537 808 Q1353 829 1182 810 Z"/>
+    </clipPath>
   </defs>
 
-  <rect width="1200" height="760" fill="url(#wall)"/>
-  <rect y="472" width="1200" height="288" fill="url(#floor)"/>
-  <path d="M0 472 H1200" stroke="#a97042" stroke-width="8" opacity=".42"/>
-  <g opacity=".18" stroke="#84552f" stroke-width="3">
-    <path d="M0 535 H1200M0 610 H1200M0 690 H1200"/>
-    <path d="M120 472 L-15 760M265 472 L180 760M430 472 L390 760M620 472 L610 760M810 472 L850 760M990 472 L1080 760M1130 472 L1210 610"/>
+  <!-- Room shell -->
+  <rect width="1600" height="665" fill="url(#wall)"/>
+  <rect width="1600" height="665" fill="url(#wallGlow)"/>
+  <path d="M0 0 H1600 V74 C1300 110 1020 75 800 84 C534 94 284 61 0 92 Z" fill="#fff0dc" opacity=".36"/>
+  <rect y="650" width="1600" height="350" fill="url(#floor)"/>
+  <path d="M0 653 H1600" stroke="#9d5d36" stroke-width="14" opacity=".56"/>
+  <path d="M0 643 H1600" stroke="#ffe6bd" stroke-width="6" opacity=".48"/>
+  <g opacity=".22" stroke="#6f402c" stroke-linecap="round">
+    <path d="M0 722 H1600" stroke-width="5"/>
+    <path d="M0 801 H1600" stroke-width="6"/>
+    <path d="M0 894 H1600" stroke-width="7"/>
+    <path d="M0 978 H1600" stroke-width="9"/>
+    <path d="M170 668 L-54 1000" stroke-width="5"/>
+    <path d="M370 668 L274 1000" stroke-width="6"/>
+    <path d="M575 668 L552 1000" stroke-width="5"/>
+    <path d="M798 668 L796 1000" stroke-width="6"/>
+    <path d="M1012 668 L1046 1000" stroke-width="5"/>
+    <path d="M1226 668 L1316 1000" stroke-width="6"/>
+    <path d="M1430 668 L1576 1000" stroke-width="5"/>
+  </g>
+  <g opacity=".13" fill="none" stroke="#fff5df" stroke-width="3">
+    <path d="M72 712 Q176 690 266 704"/><path d="M398 748 Q520 721 622 736"/>
+    <path d="M742 678 Q850 659 940 670"/><path d="M1024 912 Q1168 874 1306 892"/>
+    <path d="M1414 702 Q1492 683 1580 695"/>
   </g>
 
-  <!-- Window and afternoon landscape -->
-  <g filter="url(#tiny)">
-    <rect x="205" y="64" width="350" height="345" rx="18" fill="#fff7e8" stroke="#bd7d49" stroke-width="12"/>
-    <rect x="226" y="86" width="307" height="300" rx="8" fill="url(#sky)"/>
-    <circle cx="460" cy="142" r="50" fill="url(#sunGlow)"/>
-    <circle cx="460" cy="142" r="24" fill="#ffe589"/>
-    <g fill="#fffdf7">
-      <ellipse cx="292" cy="142" rx="40" ry="15"/>
-      <ellipse cx="324" cy="132" rx="29" ry="17"/>
-      <ellipse cx="390" cy="191" rx="35" ry="13"/>
+  <!-- Window with afternoon landscape -->
+  <g filter="url(#shadowLarge)">
+    <rect x="222" y="70" width="558" height="464" rx="25" fill="#fff5e4" stroke="#bf7d4e" stroke-width="16"/>
+    <rect x="241" y="89" width="520" height="425" rx="13" fill="#d89b65" opacity=".62"/>
+    <rect x="254" y="105" width="494" height="397" rx="8" fill="url(#sky)"/>
+    <g clip-path="url(#windowClip)">
+      <circle cx="650" cy="160" r="105" fill="url(#sunGlow)"/>
+      <circle cx="650" cy="160" r="35" fill="#fff2a1"/>
+      <g fill="#fffdf7" opacity=".94">
+        <ellipse cx="342" cy="160" rx="63" ry="24"/>
+        <ellipse cx="384" cy="143" rx="43" ry="27"/>
+        <ellipse cx="421" cy="165" rx="49" ry="20"/>
+        <ellipse cx="548" cy="238" rx="46" ry="17"/>
+        <ellipse cx="580" cy="225" rx="34" ry="22"/>
+      </g>
+      <path d="M254 417 Q357 342 464 404 Q572 330 748 422 V502 H254 Z" fill="#99bb70"/>
+      <path d="M254 451 Q384 383 500 441 Q622 384 748 453 V502 H254 Z" fill="#769f60"/>
+      <path d="M254 478 Q404 429 540 473 Q643 436 748 481 V502 H254 Z" fill="#5f8b54"/>
+      <g>
+        <rect x="454" y="333" width="57" height="82" rx="3" fill="#f5d4b6"/>
+        <path d="M441 337 L482 287 L525 337 Z" fill="#c8785f"/>
+        <path d="M465 340 L482 312 L500 340 Z" fill="#e6a384"/>
+        <rect x="476" y="366" width="18" height="26" rx="2" fill="#9b604d"/>
+        <rect x="536" y="362" width="61" height="82" rx="3" fill="#f0ceb0"/>
+        <path d="M524 366 L565 319 L610 366 Z" fill="#b66c57"/>
+        <rect x="561" y="395" width="18" height="27" rx="2" fill="#8e5949"/>
+        <rect x="585" y="389" width="12" height="17" rx="2" fill="#8cb5cd"/>
+        <rect x="461" y="349" width="13" height="17" rx="2" fill="#8cb5cd"/>
+      </g>
+      <g>
+        <rect x="332" y="369" width="19" height="95" rx="7" fill="#805334"/>
+        <circle cx="332" cy="351" r="47" fill="#5f9455"/>
+        <circle cx="374" cy="378" r="36" fill="#6ca15d"/>
+        <circle cx="303" cy="391" r="32" fill="#77a867"/>
+        <circle cx="683" cy="386" r="57" fill="#57894e"/>
+        <circle cx="650" cy="408" r="39" fill="#6c9e5d"/>
+        <rect x="673" y="414" width="20" height="86" rx="7" fill="#744b31"/>
+      </g>
+      <g fill="#d6ef9c" opacity=".8">
+        <circle cx="315" cy="324" r="4"/><circle cx="351" cy="331" r="3"/><circle cx="375" cy="357" r="4"/>
+        <circle cx="680" cy="345" r="4"/><circle cx="704" cy="373" r="3"/><circle cx="656" cy="386" r="3"/>
+      </g>
+      <rect x="249" y="99" width="504" height="409" fill="none" stroke="#fff9ee" stroke-width="16" opacity=".96"/>
+      <path d="M502 102 V503 M251 298 H749" fill="none" stroke="#fff9ee" stroke-width="14"/>
+      <path d="M502 102 V503 M251 298 H749" fill="none" stroke="#c78b59" stroke-width="3" opacity=".22"/>
+      <path d="M258 108 L454 278 L258 278 Z" fill="#fff" opacity=".11"/>
+      <path d="M552 110 L744 278 L552 278 Z" fill="#fff" opacity=".1"/>
     </g>
-    <path d="M226 322 Q300 270 370 317 Q444 264 533 326 V386 H226Z" fill="#8bb56a"/>
-    <path d="M226 347 Q330 302 422 342 Q480 318 533 350 V386 H226Z" fill="#6d9c57"/>
-    <g>
-      <rect x="366" y="256" width="35" height="48" fill="#f2cfb1"/>
-      <path d="M359 259 L383 231 L408 259Z" fill="#d99075"/>
-      <rect x="378" y="274" width="11" height="15" fill="#b97a63"/>
-      <rect x="424" y="276" width="38" height="49" fill="#f5d8bb"/>
-      <path d="M416 279 L443 247 L470 279Z" fill="#c98769"/>
-      <rect x="438" y="293" width="11" height="16" fill="#ad705c"/>
-    </g>
-    <g fill="#5f924e">
-      <circle cx="281" cy="310" r="31"/><rect x="275" y="318" width="12" height="50" fill="#8c603e"/>
-      <circle cx="330" cy="331" r="25"/><rect x="326" y="337" width="9" height="37" fill="#8c603e"/>
-    </g>
-    <path d="M398 84 V388M226 238 H534" stroke="#fff7e8" stroke-width="10"/>
   </g>
-  <rect x="192" y="48" width="380" height="15" rx="7" fill="#b97844"/>
-  <g filter="url(#tiny)">
-    <path d="M180 80 H255 Q245 210 263 390 Q219 357 180 378Z" fill="url(#curtain)"/>
-    <path d="M524 80 H581 V378 Q545 354 504 391 Q524 238 524 80Z" fill="url(#curtain)"/>
-    <path d="M183 340 Q220 324 260 365M508 360 Q547 329 580 348" fill="none" stroke="#e9d3be" stroke-width="7"/>
+  <rect x="201" y="43" width="598" height="18" rx="9" fill="url(#woodDark)" filter="url(#shadowSmall)"/>
+  <g filter="url(#shadowMedium)">
+    <path d="M184 73 H270 Q261 224 287 442 Q233 410 184 438 Z" fill="url(#curtain)"/>
+    <path d="M722 73 H802 V439 Q754 411 706 445 Q725 257 722 73 Z" fill="url(#curtain)"/>
+    <g fill="none" stroke="#d9bba0" stroke-width="6" opacity=".56">
+      <path d="M212 95 Q209 239 220 390"/><path d="M240 89 Q233 239 250 394"/>
+      <path d="M744 96 Q743 244 730 392"/><path d="M775 91 Q769 242 756 397"/>
+    </g>
+    <path d="M190 398 Q232 379 281 426" fill="none" stroke="#c99672" stroke-width="8" opacity=".43"/>
+    <path d="M711 427 Q755 387 800 407" fill="none" stroke="#c99672" stroke-width="8" opacity=".43"/>
   </g>
 
-  <!-- Desk, drawers, lamp, books -->
-  <g filter="url(#soft)">
-    <rect x="116" y="423" width="432" height="30" rx="8" fill="url(#wood)"/>
-    <rect x="145" y="451" width="112" height="128" rx="8" fill="#d49556"/>
-    <rect x="154" y="465" width="94" height="43" rx="5" fill="#bf7c43"/>
-    <rect x="154" y="517" width="94" height="47" rx="5" fill="#bf7c43"/>
-    <circle cx="201" cy="486" r="5" fill="#f3c77c"/><circle cx="201" cy="540" r="5" fill="#f3c77c"/>
-    <rect x="430" y="451" width="18" height="126" rx="5" fill="#ac6d3b"/>
-    <rect x="474" y="451" width="18" height="126" rx="5" fill="#ac6d3b"/>
+  <!-- Sunbeams across the room -->
+  <g opacity=".34" filter="url(#softBlur)">
+    <path d="M286 114 L744 126 L963 775 L352 857 Z" fill="#ffe6a3"/>
+    <path d="M497 123 L736 129 L1088 731 L802 774 Z" fill="#fff0bd" opacity=".55"/>
+    <path d="M275 313 L728 302 L995 564 L365 624 Z" fill="#ffe6a3" opacity=".48"/>
   </g>
-  <g filter="url(#tiny)">
-    <path d="M174 413 L190 329 H237 L249 413Z" fill="#66735d"/>
-    <rect x="204" y="348" width="12" height="59" fill="#c48f51"/>
-    <rect x="192" y="405" width="43" height="12" rx="5" fill="#4e5c49"/>
-    <ellipse cx="213" cy="421" rx="48" ry="9" fill="#5d4934" opacity=".35"/>
-    <path d="M230 421 L275 421 L289 366 L244 366Z" fill="#f7dfad"/>
-    <rect x="229" y="416" width="51" height="10" rx="5" fill="#d69a55"/>
-    <rect x="282" y="389" width="15" height="32" rx="4" fill="#806e55"/>
-    <g>
-      <rect x="310" y="383" width="34" height="40" rx="4" fill="#e99a7e"/>
-      <rect x="351" y="378" width="38" height="45" rx="4" fill="#7aa2be"/>
-      <rect x="395" y="389" width="43" height="34" rx="4" fill="#9abb85"/>
+  <g fill="#fff8dc" opacity=".62">
+    <circle cx="462" cy="445" r="5"/><circle cx="505" cy="473" r="3.5"/><circle cx="575" cy="430" r="4"/>
+    <circle cx="657" cy="514" r="4"/><circle cx="423" cy="520" r="3.5"/><circle cx="759" cy="484" r="3"/>
+    <circle cx="718" cy="662" r="4.5"/><circle cx="832" cy="615" r="3.5"/><circle cx="628" cy="708" r="3"/>
+  </g>
+
+  <!-- Desk and chair under the window -->
+  <g filter="url(#shadowLarge)">
+    <rect x="122" y="563" width="636" height="37" rx="12" fill="url(#woodLight)" stroke="#9e5e37" stroke-width="5"/>
+    <rect x="146" y="595" width="155" height="202" rx="10" fill="url(#wood)" stroke="#925632" stroke-width="5"/>
+    <rect x="159" y="613" width="128" height="66" rx="7" fill="#ba7440" stroke="#8f4f2f" stroke-width="4"/>
+    <rect x="159" y="692" width="128" height="74" rx="7" fill="#ba7440" stroke="#8f4f2f" stroke-width="4"/>
+    <circle cx="223" cy="646" r="6.5" fill="#f3c97e"/><circle cx="223" cy="729" r="6.5" fill="#f3c97e"/>
+    <rect x="579" y="594" width="26" height="202" rx="8" fill="url(#woodDark)" stroke="#925632" stroke-width="4"/>
+    <rect x="683" y="594" width="27" height="202" rx="8" fill="url(#woodDark)" stroke="#925632" stroke-width="4"/>
+    <path d="M309 575 H571" stroke="#ffe5ba" stroke-width="7" stroke-linecap="round" opacity=".54"/>
+    <path d="M149 763 Q221 773 300 765" fill="none" stroke="#6e412e" stroke-width="7" opacity=".26"/>
+  </g>
+  <g filter="url(#shadowMedium)">
+    <path d="M203 552 L225 424 H282 L309 552 Z" fill="#65735e" stroke="#475343" stroke-width="5"/>
+    <path d="M232 444 L238 548 H270 L276 444 Z" fill="#fed98b" opacity=".42"/>
+    <rect x="247" y="449" width="14" height="90" rx="6" fill="#c18c50"/>
+    <rect x="223" y="538" width="68" height="17" rx="8" fill="#4e5c49"/>
+    <ellipse cx="257" cy="560" rx="69" ry="12" fill="#603f2e" opacity=".34"/>
+    <path d="M261 552 L323 552 L343 481 L285 481 Z" fill="#f8dfaa" stroke="#a97043" stroke-width="4"/>
+    <rect x="258" y="544" width="69" height="13" rx="6" fill="#d59a58"/>
+    <rect x="337" y="511" width="18" height="24" rx="4" fill="#6f6655"/>
+    <path d="M355 513 Q379 498 400 519 L397 552 H350 Z" fill="#fff5df" stroke="#bd8b5e" stroke-width="3"/>
+    <g fill="none" stroke="#b5a082" stroke-width="3" stroke-linecap="round">
+      <path d="M366 525 H387"/><path d="M364 535 H391"/>
     </g>
-    <rect x="466" y="380" width="48" height="43" rx="6" fill="#fff2df"/>
-    <path d="M474 389 H505 M474 399 H501 M474 409 H497" stroke="#d7a976" stroke-width="4" stroke-linecap="round"/>
-  </g>
-  <g filter="url(#soft)">
-    <rect x="333" y="421" width="144" height="152" rx="25" fill="#e3b39c"/>
-    <rect x="360" y="455" width="90" height="82" rx="25" fill="#edc9b7"/>
-    <rect x="362" y="548" width="23" height="77" rx="9" fill="#bd7c45"/>
-    <rect x="430" y="548" width="23" height="77" rx="9" fill="#bd7c45"/>
-    <path d="M402 430 C406 417 422 417 426 430 C432 418 447 423 445 437 C443 448 426 449 416 441 C405 448 389 445 389 433 C388 420 400 420 402 430Z" fill="#d79a70"/>
-  </g>
-
-  <!-- Wall shelf and plants -->
-  <g filter="url(#soft)">
-    <rect x="598" y="174" width="244" height="18" rx="7" fill="#c58952"/>
-    <rect x="598" y="344" width="244" height="18" rx="7" fill="#c58952"/>
-    <rect x="620" y="117" width="33" height="57" rx="4" fill="#db9a80"/>
-    <rect x="657" y="98" width="34" height="76" rx="4" fill="#7195ac"/>
-    <rect x="695" y="131" width="27" height="43" rx="4" fill="#e6bc74"/>
-    <rect x="728" y="112" width="38" height="62" rx="4" fill="#92b183"/>
-    <rect x="618" y="281" width="34" height="63" rx="4" fill="#7e9db3"/>
-    <rect x="657" y="294" width="30" height="50" rx="4" fill="#db8e74"/>
-    <rect x="692" y="272" width="43" height="72" rx="4" fill="#e7b976"/>
-    <rect x="741" y="288" width="37" height="56" rx="4" fill="#8dab7e"/>
-    <rect x="786" y="298" width="42" height="46" rx="4" fill="#9da8c2"/>
-    <rect x="584" y="368" width="272" height="17" rx="7" fill="#bd7d48"/>
-  </g>
-  <g filter="url(#tiny)">
-    <ellipse cx="571" cy="144" rx="43" ry="37" fill="#a7b38b"/>
-    <path d="M551 157 Q539 107 574 92 Q592 128 566 169Z" fill="#73a063"/>
-    <path d="M573 156 Q579 93 615 101 Q614 141 578 171Z" fill="#89b56e"/>
-    <polygon points="541,166 603,166 592,214 553,214" fill="#f1cfb5"/>
-    <path d="M561 174 Q556 105 531 121 Q530 159 555 185M584 174 Q590 112 615 132 Q607 164 585 184" fill="#75a565"/>
-  </g>
-
-  <!-- Wall frames -->
-  <g filter="url(#tiny)">
-    <rect x="902" y="102" width="99" height="126" rx="9" fill="#c58a59"/>
-    <rect x="913" y="114" width="77" height="102" rx="4" fill="#f7e7cf"/>
-    <ellipse cx="952" cy="166" rx="21" ry="17" fill="#d39b7d"/>
-    <circle cx="936" cy="151" r="8" fill="#d39b7d"/><circle cx="968" cy="151" r="8" fill="#d39b7d"/>
-    <rect x="947" y="228" width="94" height="111" rx="9" fill="#bf814f"/>
-    <rect x="958" y="240" width="72" height="87" rx="4" fill="#c7e0db"/>
-    <path d="M958 296 L985 260 L1005 285 L1020 267 L1030 318 H958Z" fill="#79a679"/>
-    <path d="M958 313 Q991 292 1030 306 V327 H958Z" fill="#d8bc85"/>
-  </g>
-
-  <!-- Bed and nightstand -->
-  <g filter="url(#soft)">
-    <path d="M812 393 Q946 330 1092 392 V485 H812Z" fill="#ca8a56"/>
-    <rect x="827" y="405" width="250" height="183" rx="20" fill="#e2b487"/>
-    <rect x="846" y="422" width="211" height="86" rx="22" fill="#fff3e3"/>
-    <path d="M846 479 Q952 500 1057 478 V576 H846Z" fill="url(#quilt)"/>
-    <g opacity=".25" stroke="#fff" stroke-width="5">
-      <path d="M865 505 L1038 553M911 484 L1052 524M855 547 L999 582"/>
+    <rect x="426" y="502" width="42" height="54" rx="6" fill="#dc8f76" stroke="#9d5948" stroke-width="4"/>
+    <rect x="473" y="493" width="46" height="63" rx="6" fill="#7098b8" stroke="#476a87" stroke-width="4"/>
+    <rect x="525" y="511" width="54" height="45" rx="6" fill="#91b17e" stroke="#5d7f54" stroke-width="4"/>
+    <rect x="432" y="511" width="30" height="7" rx="3" fill="#f7d4b9"/><rect x="480" y="503" width="32" height="7" rx="3" fill="#c2d8e8"/>
+    <rect x="622" y="504" width="80" height="56" rx="8" fill="#fff4e4" stroke="#c99a6e" stroke-width="4"/>
+    <g fill="none" stroke="#d2ae86" stroke-width="4" stroke-linecap="round">
+      <path d="M637 517 H685"/><path d="M637 530 H677"/><path d="M637 543 H670"/>
     </g>
-    <path d="M824 403 Q836 374 852 403 V576 H824Z" fill="#b87541"/>
-    <path d="M1043 403 Q1058 374 1072 403 V576 H1043Z" fill="#b87541"/>
-    <rect x="818" y="565" width="270" height="27" rx="9" fill="#a96739"/>
-    <rect x="838" y="583" width="24" height="55" rx="7" fill="#9b5d32"/>
-    <rect x="1043" y="583" width="24" height="55" rx="7" fill="#9b5d32"/>
-  </g>
-  <g filter="url(#tiny)">
-    <ellipse cx="942" cy="501" rx="54" ry="52" fill="#c58a5e"/>
-    <circle cx="909" cy="471" r="19" fill="#c58a5e"/><circle cx="975" cy="471" r="19" fill="#c58a5e"/>
-    <ellipse cx="942" cy="511" rx="28" ry="21" fill="#f1cfac"/>
-    <ellipse cx="942" cy="501" rx="12" ry="8" fill="#6f4939"/>
-    <circle cx="926" cy="486" r="5" fill="#6f4939"/><circle cx="958" cy="486" r="5" fill="#6f4939"/>
-  </g>
-  <g filter="url(#soft)">
-    <rect x="1090" y="444" width="97" height="133" rx="10" fill="#c58c5b"/>
-    <rect x="1103" y="457" width="71" height="45" rx="5" fill="#b57b4d"/>
-    <rect x="1103" y="510" width="71" height="49" rx="5" fill="#b57b4d"/>
-    <circle cx="1139" cy="479" r="5" fill="#efc57c"/><circle cx="1139" cy="534" r="5" fill="#efc57c"/>
-    <rect x="1134" y="413" width="8" height="38" rx="4" fill="#bd8c52"/>
-    <path d="M1092 414 H1185 L1173 367 H1104Z" fill="#f4d281"/>
-    <path d="M1138 342 L1150 367 L1178 368 L1156 386 L1164 414 L1138 397 L1113 414 L1121 386 L1099 368 L1127 367Z" fill="#ffe992"/>
+    <rect x="650" y="486" width="20" height="25" rx="5" fill="#7c9a78"/>
+    <path d="M655 486 Q649 447 664 438 Q680 465 668 487" fill="url(#green)"/>
+    <path d="M663 486 Q676 447 697 454 Q699 478 671 492" fill="#76a668"/>
+    <path d="M654 486 Q640 454 625 466 Q630 488 653 497" fill="#5e8c59"/>
   </g>
 
-  <!-- Beanbag, plants, rug, books, ball -->
-  <g filter="url(#soft)">
-    <ellipse cx="104" cy="584" rx="91" ry="67" fill="#f1cbb3"/>
-    <ellipse cx="104" cy="604" rx="80" ry="47" fill="#f6d9c5"/>
-    <path d="M64 574 Q77 563 90 574M113 574 Q128 563 142 574" fill="none" stroke="#9f6c59" stroke-width="5" stroke-linecap="round"/>
-    <path d="M103 591 Q111 601 119 590" fill="none" stroke="#9f6c59" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="43" cy="479" rx="53" ry="61" fill="#6b9f61"/>
-    <path d="M34 513 Q-8 450 21 408 Q53 446 43 527Z" fill="#79ae6b"/>
-    <path d="M43 510 Q51 432 91 432 Q90 484 51 530Z" fill="#5f9457"/>
-    <path d="M39 518 Q10 444 1 487 Q5 528 38 549Z" fill="#87b678"/>
-    <path d="M17 550 H74 L65 642 H26Z" fill="#f0ccb1"/>
-    <ellipse cx="1161" cy="539" rx="61" ry="66" fill="#63965c"/>
-    <path d="M1143 581 Q1104 510 1135 469 Q1176 509 1163 594Z" fill="#79ae6b"/>
-    <path d="M1168 582 Q1181 499 1229 506 Q1224 556 1178 604Z" fill="#5c9155"/>
-    <path d="M1147 605 H1215 L1206 694 H1154Z" fill="#f1d0b7"/>
+  <g filter="url(#shadowLarge)">
+    <path d="M516 743 C518 668 531 592 572 565 C622 532 688 557 716 600 C747 648 736 742 725 810 H538 Z" fill="url(#cushion)" stroke="#a86d59" stroke-width="6"/>
+    <path d="M568 578 C599 551 662 555 695 585 C722 627 714 685 704 722 H562 C548 672 548 616 568 578 Z" fill="#f3d2bd" opacity=".74"/>
+    <path d="M554 685 Q626 716 710 686 V773 Q630 800 551 767 Z" fill="#e7b79f" opacity=".62"/>
+    <path d="M579 644 C593 626 613 627 624 644 C637 628 657 630 666 649 C651 666 637 669 624 657 C610 669 592 665 579 644 Z" fill="none" stroke="#b5836d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M608 670 Q623 683 638 669" fill="none" stroke="#b5836d" stroke-width="5" stroke-linecap="round"/>
+    <rect x="535" y="782" width="26" height="105" rx="10" fill="url(#woodDark)" stroke="#774a31" stroke-width="4"/>
+    <rect x="691" y="782" width="26" height="105" rx="10" fill="url(#woodDark)" stroke="#774a31" stroke-width="4"/>
+    <path d="M552 570 Q550 660 560 736 M682 572 Q701 650 690 733" fill="none" stroke="#bd8571" stroke-width="6" opacity=".45"/>
   </g>
-  <g filter="url(#soft)">
-    <ellipse cx="600" cy="638" rx="326" ry="112" fill="#d9c2a7"/>
-    <ellipse cx="600" cy="622" rx="316" ry="106" fill="url(#rug)"/>
-    <ellipse cx="600" cy="622" rx="293" ry="88" fill="none" stroke="#e2c1ae" stroke-width="8"/>
-    <g fill="#e4bfa8" opacity=".72">
-      <ellipse cx="398" cy="635" rx="24" ry="18"/><circle cx="374" cy="614" r="9"/><circle cx="391" cy="606" r="9"/><circle cx="410" cy="607" r="9"/><circle cx="425" cy="617" r="8"/>
-      <ellipse cx="742" cy="613" rx="20" ry="15"/><circle cx="724" cy="596" r="8"/><circle cx="739" cy="589" r="8"/><circle cx="754" cy="590" r="8"/><circle cx="767" cy="599" r="7"/>
+
+  <!-- Wall shelves, books and trailing plants -->
+  <g filter="url(#shadowMedium)">
+    <rect x="828" y="184" width="372" height="22" rx="9" fill="url(#wood)" stroke="#92542f" stroke-width="5"/>
+    <rect x="828" y="412" width="372" height="22" rx="9" fill="url(#wood)" stroke="#92542f" stroke-width="5"/>
+    <rect x="863" y="115" width="46" height="69" rx="5" fill="#d88f77" stroke="#9f5d4b" stroke-width="4"/>
+    <rect x="916" y="91" width="51" height="93" rx="5" fill="#6f98b2" stroke="#486d88" stroke-width="4"/>
+    <rect x="973" y="127" width="42" height="57" rx="5" fill="#e6b76c" stroke="#a7793c" stroke-width="4"/>
+    <rect x="1022" y="103" width="54" height="81" rx="5" fill="#8bac79" stroke="#5e8055" stroke-width="4"/>
+    <rect x="1085" y="132" width="66" height="52" rx="7" fill="#f8e7cd" stroke="#b88557" stroke-width="4"/>
+    <path d="M873 130 H899 M927 108 H956 M983 143 H1006 M1032 121 H1066" stroke="#fff1da" stroke-width="4" opacity=".55"/>
+    <circle cx="1118" cy="158" r="13" fill="#dca17e"/>
+    <path d="M1118 141 Q1110 122 1119 116 Q1130 126 1124 143" fill="url(#green)"/>
+    <path d="M1116 142 Q1136 128 1141 139 Q1137 153 1118 155" fill="#77a76a"/>
+    <rect x="1159" y="136" width="23" height="48" rx="5" fill="#d39376"/>
+
+    <rect x="852" y="330" width="48" height="82" rx="5" fill="#7fa1b8" stroke="#4e728d" stroke-width="4"/>
+    <rect x="907" y="344" width="43" height="68" rx="5" fill="#d98d73" stroke="#9b5847" stroke-width="4"/>
+    <rect x="957" y="316" width="59" height="96" rx="5" fill="#e8bb75" stroke="#aa7a3d" stroke-width="4"/>
+    <rect x="1024" y="338" width="48" height="74" rx="5" fill="#8faf7d" stroke="#5f8054" stroke-width="4"/>
+    <rect x="1082" y="349" width="65" height="63" rx="6" fill="#a6b2ca" stroke="#728099" stroke-width="4"/>
+    <path d="M865 344 H886 M919 358 H937 M971 331 H1000 M1034 352 H1060 M1095 363 H1133" stroke="#fff1da" stroke-width="4" opacity=".55"/>
+    <rect x="819" y="434" width="390" height="18" rx="8" fill="#b87846" stroke="#905430" stroke-width="4"/>
+
+    <!-- Bookend, pot and cascading vine -->
+    <path d="M1191 152 L1216 116 L1216 184 H1191 Z" fill="#8b7259" stroke="#674c39" stroke-width="4"/>
+    <ellipse cx="1161" cy="199" rx="43" ry="38" fill="#a7b48d"/>
+    <path d="M1137 203 Q1121 160 1152 141 Q1172 165 1159 211 Z" fill="url(#green)"/>
+    <path d="M1161 203 Q1169 147 1202 154 Q1201 186 1166 214 Z" fill="#7ca969"/>
+    <path d="M1132 214 H1190 L1182 259 H1141 Z" fill="#f0c9a9" stroke="#a87559" stroke-width="4"/>
+    <path d="M1155 255 C1124 294 1179 317 1141 360 C1110 395 1160 419 1132 464 C1109 501 1144 549 1121 587" fill="none" stroke="#4c7c4d" stroke-width="8" stroke-linecap="round"/>
+    <g fill="url(#green)" stroke="#416d45" stroke-width="2.5">
+      <ellipse cx="1143" cy="277" rx="23" ry="13" transform="rotate(-28 1143 277)"/>
+      <ellipse cx="1157" cy="312" rx="24" ry="12" transform="rotate(25 1157 312)"/>
+      <ellipse cx="1126" cy="351" rx="25" ry="12" transform="rotate(-26 1126 351)"/>
+      <ellipse cx="1150" cy="392" rx="23" ry="12" transform="rotate(31 1150 392)"/>
+      <ellipse cx="1114" cy="432" rx="24" ry="12" transform="rotate(-29 1114 432)"/>
+      <ellipse cx="1131" cy="480" rx="23" ry="12" transform="rotate(31 1131 480)"/>
+      <ellipse cx="1108" cy="529" rx="22" ry="11" transform="rotate(-28 1108 529)"/>
+      <ellipse cx="1121" cy="576" rx="21" ry="11" transform="rotate(24 1121 576)"/>
+    </g>
+    <rect x="1241" y="114" width="23" height="70" rx="6" fill="#cd9576"/>
+    <path d="M1252 118 Q1238 84 1249 75 Q1267 85 1261 116" fill="url(#green)"/>
+    <path d="M1255 119 Q1275 86 1287 96 Q1284 116 1261 128" fill="#74a667"/>
+  </g>
+
+  <!-- Framed pictures -->
+  <g filter="url(#shadowMedium)">
+    <rect x="1280" y="118" width="126" height="158" rx="14" fill="url(#woodLight)" stroke="#955b37" stroke-width="6"/>
+    <rect x="1296" y="135" width="94" height="124" rx="6" fill="#fff1da"/>
+    <ellipse cx="1343" cy="198" rx="32" ry="27" fill="#d79973"/>
+    <circle cx="1319" cy="174" r="12" fill="#d79973"/><circle cx="1367" cy="174" r="12" fill="#d79973"/>
+    <ellipse cx="1343" cy="207" rx="18" ry="14" fill="#f3d2b0"/>
+    <circle cx="1332" cy="194" r="4" fill="#654433"/><circle cx="1354" cy="194" r="4" fill="#654433"/>
+    <ellipse cx="1343" cy="203" rx="7" ry="5" fill="#654433"/>
+    <rect x="1422" y="302" width="110" height="138" rx="14" fill="url(#woodLight)" stroke="#955b37" stroke-width="6"/>
+    <rect x="1437" y="318" width="80" height="106" rx="6" fill="#c7e5e1"/>
+    <path d="M1437 385 L1471 340 L1495 374 L1517 351 V424 H1437 Z" fill="#76a277"/>
+    <path d="M1437 407 Q1470 385 1517 398 V424 H1437 Z" fill="#d8bb83"/>
+    <circle cx="1499" cy="342" r="10" fill="#ffe28c"/>
+  </g>
+
+  <!-- Bed and plush teddy bear -->
+  <g filter="url(#shadowLarge)">
+    <path d="M1082 594 Q1082 509 1152 484 H1535 Q1581 504 1581 566 V808 H1082 Z" fill="url(#bedFrame)" stroke="#8e5234" stroke-width="7"/>
+    <path d="M1100 600 Q1100 524 1161 502 H1522 Q1562 514 1562 568 V789 H1100 Z" fill="#ddb08a"/>
+    <rect x="1130" y="573" width="408" height="217" rx="26" fill="#e8be96" stroke="#b47a50" stroke-width="5"/>
+    <rect x="1150" y="588" width="364" height="87" rx="29" fill="#fff3df" stroke="#d5b89d" stroke-width="5"/>
+    <path d="M1156 650 Q1338 674 1538 648 V782 Q1516 802 1474 797 H1170 Q1139 788 1135 747 Z" fill="url(#bedQuilt)" stroke="#557b9d" stroke-width="6"/>
+    <g clip-path="url(#quiltClip)">
+      <path d="M1159 688 Q1320 724 1540 675" fill="none" stroke="#dcecf5" stroke-width="12" opacity=".32"/>
+      <path d="M1175 753 Q1332 787 1540 745" fill="none" stroke="#4e7598" stroke-width="11" opacity=".25"/>
+      <path d="M1272 646 Q1288 705 1268 813" fill="none" stroke="#f5e8d6" stroke-width="8" opacity=".27"/>
+      <path d="M1430 638 Q1444 704 1425 813" fill="none" stroke="#385f84" stroke-width="9" opacity=".19"/>
+      <circle cx="1363" cy="714" r="17" fill="#d7e8f2" opacity=".47"/>
+      <circle cx="1325" cy="699" r="7" fill="#d7e8f2" opacity=".47"/><circle cx="1341" cy="690" r="7" fill="#d7e8f2" opacity=".47"/>
+      <circle cx="1357" cy="691" r="7" fill="#d7e8f2" opacity=".47"/><circle cx="1374" cy="699" r="7" fill="#d7e8f2" opacity=".47"/>
+      <circle cx="1470" cy="707" r="13" fill="#f1ded0" opacity=".25"/>
+    </g>
+    <path d="M1073 562 Q1086 532 1105 562 V790 H1073 Z" fill="url(#woodDark)" stroke="#844b30" stroke-width="5"/>
+    <path d="M1550 549 Q1571 523 1587 555 V799 H1550 Z" fill="url(#woodDark)" stroke="#844b30" stroke-width="5"/>
+    <circle cx="1081" cy="524" r="23" fill="#c5844e" stroke="#8c522f" stroke-width="5"/>
+    <circle cx="1574" cy="518" r="23" fill="#c5844e" stroke="#8c522f" stroke-width="5"/>
+    <rect x="1071" y="787" width="520" height="36" rx="12" fill="url(#woodDark)" stroke="#854c31" stroke-width="5"/>
+    <rect x="1113" y="819" width="39" height="78" rx="10" fill="#845035" stroke="#693d2a" stroke-width="5"/>
+    <rect x="1521" y="819" width="39" height="78" rx="10" fill="#845035" stroke="#693d2a" stroke-width="5"/>
+  </g>
+  <g filter="url(#shadowMedium)">
+    <ellipse cx="1328" cy="644" rx="77" ry="65" fill="#c68657" stroke="#8a573d" stroke-width="5"/>
+    <circle cx="1272" cy="604" r="27" fill="#c68657" stroke="#8a573d" stroke-width="5"/>
+    <circle cx="1381" cy="604" r="27" fill="#c68657" stroke="#8a573d" stroke-width="5"/>
+    <circle cx="1273" cy="605" r="12" fill="#e6b18a"/><circle cx="1380" cy="605" r="12" fill="#e6b18a"/>
+    <ellipse cx="1328" cy="655" rx="42" ry="33" fill="#efd0ad"/>
+    <ellipse cx="1328" cy="640" rx="17" ry="12" fill="#694433"/>
+    <circle cx="1304" cy="621" r="7" fill="#5c3c31"/><circle cx="1352" cy="621" r="7" fill="#5c3c31"/>
+    <path d="M1315 659 Q1328 672 1341 659" fill="none" stroke="#694433" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1290 699 Q1328 716 1368 698" fill="none" stroke="#9b6748" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <!-- Nightstand and star lamp -->
+  <g filter="url(#shadowLarge)">
+    <rect x="1480" y="621" width="116" height="172" rx="12" fill="url(#woodLight)" stroke="#925632" stroke-width="6"/>
+    <rect x="1495" y="638" width="86" height="58" rx="7" fill="#c4824d" stroke="#94562f" stroke-width="4"/>
+    <rect x="1495" y="708" width="86" height="66" rx="7" fill="#c4824d" stroke="#94562f" stroke-width="4"/>
+    <circle cx="1538" cy="666" r="6" fill="#f2cb82"/><circle cx="1538" cy="739" r="6" fill="#f2cb82"/>
+    <rect x="1530" y="590" width="10" height="45" rx="5" fill="#b7854b"/>
+    <circle cx="1535" cy="563" r="102" fill="url(#lampGlow)"/>
+    <path d="M1487 596 H1585 L1571 538 H1501 Z" fill="#f9d875" stroke="#b28743" stroke-width="5"/>
+    <path d="M1535 492 L1550 524 L1586 528 L1558 552 L1566 588 L1535 569 L1504 588 L1512 552 L1484 528 L1520 524 Z" fill="#ffe88c" stroke="#b58a43" stroke-width="5"/>
+    <rect x="1515" y="590" width="41" height="13" rx="6" fill="#88684a"/>
+  </g>
+
+  <!-- Beanbag cat cushion -->
+  <g filter="url(#shadowLarge)">
+    <ellipse cx="137" cy="881" rx="126" ry="38" fill="#5f3829" opacity=".2"/>
+    <path d="M48 798 C34 737 52 695 83 680 L73 623 C113 632 138 651 158 679 C195 672 226 706 230 760 C242 812 218 862 167 878 C112 894 61 859 48 798 Z" fill="url(#cushion)" stroke="#a36b59" stroke-width="6"/>
+    <path d="M84 681 L102 720 L72 718 Z" fill="#efb9a3" stroke="#a36b59" stroke-width="5"/>
+    <path d="M75 624 L102 672 L126 660 Z" fill="#f1c6b1" stroke="#a36b59" stroke-width="5"/>
+    <path d="M166 687 C187 694 209 716 216 747" fill="none" stroke="#f9dfcf" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+    <path d="M94 768 Q108 750 124 766 M145 766 Q163 748 179 768" fill="none" stroke="#996857" stroke-width="7" stroke-linecap="round"/>
+    <path d="M125 793 Q139 808 152 791" fill="none" stroke="#996857" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="102" cy="790" rx="17" ry="10" fill="#ed9b8e" opacity=".38"/><ellipse cx="170" cy="788" rx="17" ry="10" fill="#ed9b8e" opacity=".38"/>
+    <path d="M57 829 Q131 867 219 828" fill="none" stroke="#bb8371" stroke-width="9" opacity=".4"/>
+  </g>
+
+  <!-- Large foreground plants -->
+  <g filter="url(#shadowLarge)">
+    <ellipse cx="48" cy="918" rx="72" ry="25" fill="#57392c" opacity=".2"/>
+    <path d="M60 674 C5 605 22 528 50 506 C79 553 91 616 71 696 Z" fill="url(#greenDark)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M72 684 C79 580 126 524 157 520 C158 587 134 650 83 701 Z" fill="url(#green)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M68 704 C28 635 -17 633 -24 657 C-12 716 30 753 77 741 Z" fill="#6f9f62" stroke="#3c6844" stroke-width="5"/>
+    <path d="M79 704 C89 615 144 592 168 610 C152 665 127 713 87 732 Z" fill="#7da96c" stroke="#3c6844" stroke-width="5"/>
+    <path d="M52 690 C30 622 43 575 52 556 M82 687 C96 619 121 573 144 550" fill="none" stroke="#bfd39a" stroke-width="4" opacity=".45"/>
+    <path d="M20 731 H124 L109 896 H34 Z" fill="#f2cdb0" stroke="#a67055" stroke-width="6"/>
+    <ellipse cx="72" cy="731" rx="54" ry="14" fill="#f8ddc5" stroke="#a67055" stroke-width="5"/>
+    <path d="M40 777 Q72 792 104 776 M42 846 Q73 856 102 844" fill="none" stroke="#d7a88c" stroke-width="5" opacity=".65"/>
+
+    <ellipse cx="1537" cy="937" rx="84" ry="24" fill="#57392c" opacity=".18"/>
+    <path d="M1509 781 C1464 691 1488 619 1526 592 C1555 642 1559 715 1531 801 Z" fill="url(#greenDark)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M1528 790 C1554 690 1610 642 1642 652 C1627 720 1585 783 1541 814 Z" fill="url(#green)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M1530 814 C1471 758 1434 768 1429 794 C1452 843 1498 858 1541 841 Z" fill="#74a366" stroke="#3c6844" stroke-width="5"/>
+    <path d="M1538 813 C1565 733 1614 728 1643 746 C1618 792 1581 831 1547 846 Z" fill="#81ad70" stroke="#3c6844" stroke-width="5"/>
+    <path d="M1520 783 C1508 695 1519 643 1532 612 M1546 792 C1568 722 1598 675 1622 662" fill="none" stroke="#c2d7a0" stroke-width="4" opacity=".42"/>
+    <path d="M1480 839 H1594 L1576 974 H1495 Z" fill="#f1c9ad" stroke="#a67055" stroke-width="6"/>
+    <ellipse cx="1537" cy="839" rx="58" ry="15" fill="#f9dec7" stroke="#a67055" stroke-width="5"/>
+    <path d="M1505 886 Q1537 897 1571 885 M1507 938 Q1537 947 1573 937" fill="none" stroke="#d7a88c" stroke-width="5" opacity=".65"/>
+  </g>
+
+  <!-- Central oval rug -->
+  <g filter="url(#shadowLarge)">
+    <ellipse cx="798" cy="841" rx="458" ry="145" fill="#87573a" opacity=".22"/>
+    <ellipse cx="798" cy="820" rx="440" ry="137" fill="url(#rug)" stroke="#c99f8d" stroke-width="7"/>
+    <ellipse cx="798" cy="820" rx="409" ry="119" fill="none" stroke="#e6c4b5" stroke-width="10"/>
+    <ellipse cx="798" cy="820" rx="377" ry="102" fill="none" stroke="#fff1e6" stroke-width="5" opacity=".86"/>
+    <g clip-path="url(#rugClip)" opacity=".56" fill="#dfb5a4">
+      <ellipse cx="518" cy="835" rx="35" ry="26"/><circle cx="485" cy="812" r="13"/><circle cx="507" cy="798" r="13"/><circle cx="532" cy="800" r="13"/><circle cx="552" cy="813" r="12"/>
+      <ellipse cx="1054" cy="803" rx="31" ry="23"/><circle cx="1028" cy="783" r="11"/><circle cx="1048" cy="774" r="11"/><circle cx="1068" cy="776" r="11"/><circle cx="1085" cy="787" r="10"/>
+      <path d="M687 839 C705 813 728 810 746 836 C764 811 791 812 806 839 C783 864 764 862 746 847 C728 862 708 860 687 839 Z"/>
+    </g>
+    <g fill="none" stroke="#dcb1a1" stroke-width="5" opacity=".55">
+      <path d="M514 932 Q584 962 672 958"/><path d="M932 947 Q1020 946 1083 916"/>
+      <path d="M415 831 Q435 878 482 903"/><path d="M1145 785 Q1173 810 1152 841"/>
     </g>
   </g>
-  <g filter="url(#tiny)">
-    <rect x="376" y="603" width="98" height="24" rx="5" fill="#6d8eb2"/>
-    <rect x="386" y="579" width="102" height="25" rx="5" fill="#d88d6e"/>
-    <path d="M380 605 H468M390 581 H482" stroke="#f7dfc3" stroke-width="4"/>
-    <circle cx="895" cy="615" r="29" fill="#718db4"/>
-    <path d="M870 600 Q895 611 921 598" fill="none" stroke="#f0bd86" stroke-width="12"/>
-    <path d="M872 623 Q897 633 918 617" fill="none" stroke="#d99275" stroke-width="12"/>
+
+  <!-- Books, toy ball and small details on the rug -->
+  <g filter="url(#shadowMedium)">
+    <ellipse cx="561" cy="864" rx="105" ry="22" fill="#70422f" opacity=".18"/>
+    <rect x="476" y="824" width="152" height="32" rx="7" fill="#668bb6" stroke="#3e638c" stroke-width="5" transform="rotate(-2 552 840)"/>
+    <rect x="485" y="796" width="136" height="34" rx="7" fill="#dd8e70" stroke="#9e5746" stroke-width="5" transform="rotate(2 553 813)"/>
+    <rect x="493" y="787" width="120" height="39" rx="7" fill="#f4dfbf" stroke="#b78b60" stroke-width="5" transform="rotate(-1 553 806)"/>
+    <path d="M492 801 Q550 793 613 801 M490 838 Q552 830 617 840" fill="none" stroke="#fff0d4" stroke-width="5" opacity=".5"/>
+
+    <ellipse cx="1145" cy="862" rx="56" ry="20" fill="#68412f" opacity=".2"/>
+    <circle cx="1135" cy="819" r="48" fill="#edc58d" stroke="#a97048" stroke-width="6"/>
+    <path d="M1090 800 Q1135 823 1181 798 L1179 825 Q1134 848 1092 828 Z" fill="#7595bd"/>
+    <path d="M1098 854 Q1138 868 1174 849 L1164 875 Q1132 887 1104 873 Z" fill="#d88d73"/>
+    <path d="M1115 779 Q1134 803 1156 780 L1150 793 Q1131 806 1118 793 Z" fill="#f4d098"/>
+    <circle cx="1116" cy="796" r="6" fill="#fff" opacity=".38"/>
   </g>
-  <ellipse cx="1090" cy="733" rx="150" ry="35" fill="#694b31" opacity=".11"/>
-  <ellipse cx="570" cy="728" rx="340" ry="31" fill="#694b31" opacity=".1"/>
+
+  <!-- Wall and floor depth overlays -->
+  <path d="M0 0 H1600 V42 Q1120 15 0 54 Z" fill="#fff7e9" opacity=".18"/>
+  <path d="M0 630 H1600 V662 H0 Z" fill="#6d3f2c" opacity=".08"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".78"/>
+  <radialGradient id="vignette" cx=".5" cy=".45" r=".78">
+    <stop offset=".6" stop-color="#532d20" stop-opacity="0"/>
+    <stop offset="1" stop-color="#532d20" stop-opacity=".18"/>
+  </radialGradient>
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
 </svg>

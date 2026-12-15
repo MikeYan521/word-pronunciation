@@ -1,25 +1,36 @@
 import { el, mount, toast, progressBar } from "../ui.js";
-import { game } from "../core/game.js?v=20261215-2";
-import { onUnmount } from "../lifecycle.js?v=20261215-2";
+import { game } from "../core/game.js?v=20261215-7";
+import { onUnmount } from "../lifecycle.js?v=20261215-7";
+import { RoomView } from "../game/room-view.js?v=20261215-7";
 
 const PET_ACTION_TEXT = {
-  idle: "小熊猫在房间里等你。",
+  idle: "小熊猫在房间里自由活动。",
+  walk: "小熊猫正在房间里散步。",
   study: "加油学习！我陪你一起听单词。",
   happy: "和你在一起真开心！",
-  sleep: "小熊猫打起了小呼噜。",
-  play: "小熊猫抱着球玩得很开心。",
+  sleep: "小熊猫躺在床上打起了小呼噜。",
+  play: "小熊猫在地毯上玩球。",
   eat: "小熊猫正在吃点心。",
   read: "小熊猫抱着英语书认真翻看。",
 };
 
 const QUICK_NAV = [
-  ["home", "#/game", "⌂", "主页"],
-  ["pets", "#/game/pets", "♧", "宠物"],
-  ["furniture", "#/game/furniture", "▣", "家具"],
-  ["shop", "#/game/shop", "◈", "商店"],
-  ["backpack", "#/game/backpack", "▤", "背包"],
-  ["scenes", "#/game/scenes", "◎", "场景"],
+  ["home", "#/game", "主页"],
+  ["pets", "#/game/pets", "宠物"],
+  ["furniture", "#/game/furniture", "家具"],
+  ["shop", "#/game/shop", "商店"],
+  ["backpack", "#/game/backpack", "背包"],
+  ["scenes", "#/game/scenes", "场景"],
 ];
+
+const QUICK_ICONS = {
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2v8.3a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="currentColor"/><path d="M2.3 11.7 12 3.3l9.7 8.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pets: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.8" rx="5.3" ry="4.5" fill="currentColor"/><circle cx="6.2" cy="10.3" r="2.2" fill="currentColor"/><circle cx="10" cy="6.8" r="2.2" fill="currentColor"/><circle cx="14.4" cy="6.8" r="2.2" fill="currentColor"/><circle cx="18" cy="10.4" r="2.1" fill="currentColor"/></svg>',
+  furniture: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11.2V8.4A2.4 2.4 0 0 1 7.4 6h9.2A2.4 2.4 0 0 1 19 8.4v2.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.2 11.7a2 2 0 0 1 2-1.9h11.6a2 2 0 0 1 2 1.9v4.2a1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8zm2.2 6v2m11.2-2v2" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.2h2.1l2 10.3h9.8l2-7.1H6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.1" cy="19" r="1.5" fill="currentColor"/><circle cx="17.2" cy="19" r="1.5" fill="currentColor"/></svg>',
+  backpack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5V6.4a4 4 0 0 1 8 0v1.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect x="5" y="7.5" width="14" height="13" rx="3.5" fill="currentColor"/><rect x="8" y="12.5" width="8" height="5" rx="1.6" fill="#fff5e5"/></svg>',
+  scenes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.2-5.4 6.2-11.1a6.2 6.2 0 1 0-12.4 0C5.8 15.6 12 21 12 21" fill="currentColor"/><circle cx="12" cy="9.8" r="2.5" fill="#fff5e5"/></svg>',
+};
 
 function formatSeconds(value) {
   const total = Math.max(0, Math.round(Number(value) || 0));
@@ -27,81 +38,42 @@ function formatSeconds(value) {
 }
 
 function scene(snapshot) {
-  const pet = snapshot.pet;
-  const action = pet.action || "idle";
+  const action = snapshot.pet.action || "idle";
   return el("section", { class: "game-room-card" }, [
-    el("div", { class: "game-room illustrated-room", dataset: { action } }, [
-      el("div", { class: "room-window" }, [
-        el("span", { class: "window-sun" }),
-        el("span", { class: "window-hill hill-one" }),
-        el("span", { class: "window-hill hill-two" }),
-        el("span", { class: "window-cloud cloud-one" }),
-        el("span", { class: "window-cloud cloud-two" }),
-      ]),
-      el("span", { class: "window-curtain left" }),
-      el("span", { class: "window-curtain right" }),
-      el("div", { class: "wall-shelf" }, [
-        el("span", { class: "shelf-book blue" }),
-        el("span", { class: "shelf-book peach" }),
-        el("span", { class: "shelf-book green" }),
-        el("span", { class: "shelf-book cream" }),
-      ]),
-      el("div", { class: "wall-frame frame-one" }, [el("span", { text: "❀" })]),
-      el("div", { class: "wall-frame frame-two" }, [el("span", { text: "⌂" })]),
-      el("div", { class: "room-bed" }, [
-        el("span", { class: "bed-headboard" }),
-        el("span", { class: "bed-pillow" }),
-        el("span", { class: "bed-blanket" }),
-        el("span", { class: "bed-toy" }),
-      ]),
-      el("div", { class: "room-nightstand" }, [
-        el("span", { class: "night-lamp" }),
-        el("span", { class: "night-handle" }),
-      ]),
-      el("div", { class: "room-rug" }, [
-        el("span", { class: "rug-paw one" }),
-        el("span", { class: "rug-paw two" }),
-      ]),
-      el("div", { class: "room-desk" }, [
-        el("span", { class: "desk-lamp" }),
-        el("span", { class: "desk-book" }),
-        el("span", { class: "desk-paper" }),
-      ]),
-      el("div", { class: "room-chair" }, [el("span", { class: "chair-paw" })]),
-      el("div", { class: "room-beanbag" }),
-      el("div", { class: "room-plant" }, [
-        el("span", { class: "plant-pot" }),
-        el("span", { class: "plant-leaf one" }),
-        el("span", { class: "plant-leaf two" }),
-        el("span", { class: "plant-leaf three" }),
-      ]),
-      el("div", { class: "rug-books" }, [
-        el("span", { class: "rug-book blue" }),
-        el("span", { class: "rug-book orange" }),
-      ]),
-      el("span", { class: "room-ball" }),
-      el("button", {
-        class: "game-pet-wrap",
-        type: "button",
-        title: "摸摸小熊猫",
-        "aria-label": "摸摸小熊猫",
-        onclick: () => game.interact("pet"),
-      }, [
-        el("img", {
-          class: "game-pet",
-          src: new URL("../../assets/red-panda.svg", import.meta.url).href,
-          alt: "小熊猫",
+    el("div", {
+      class: "game-room illustrated-room interactive-room",
+      dataset: { action },
+    }, [
+      el("div", { class: "room-edit-toolbar" }, [
+        el("button", {
+          class: "btn small room-edit-toggle",
+          type: "button",
+          text: "布置房间",
+          "aria-pressed": "false",
         }),
-        action === "study" || action === "read"
-          ? el("span", { class: "pet-book", text: "ABC" })
-          : null,
-        action === "sleep" ? el("span", { class: "pet-zzz", text: "Z z z" }) : null,
-        action === "happy" || action === "play"
-          ? el("span", { class: "pet-spark", text: "✦" })
-          : null,
+        el("button", {
+          class: "btn small room-edit-reset",
+          type: "button",
+          text: "恢复默认",
+          hidden: true,
+        }),
+        el("span", {
+          class: "room-edit-hint",
+          text: "拖动家具调整位置；方向键微调，Esc 取消",
+          hidden: true,
+        }),
       ]),
-      el("div", { class: "pet-speech", text: PET_ACTION_TEXT[action] || PET_ACTION_TEXT.idle }),
-      snapshot.studying ? el("div", { class: "study-indicator", text: "● 正在陪学" }) : null,
+      el("div", {
+        class: "pet-speech",
+        role: "status",
+        "aria-live": "polite",
+        text: PET_ACTION_TEXT[action] || PET_ACTION_TEXT.idle,
+      }),
+      el("div", {
+        class: "study-indicator",
+        text: "● 正在陪学",
+        hidden: !snapshot.studying,
+      }),
     ]),
     el("div", { class: "pet-interactions" }, [
       el("button", { class: "btn small", text: "抚摸", onclick: () => game.interact("pet") }),
@@ -122,8 +94,10 @@ function taskList(snapshot) {
       class: `daily-task ${task.completed ? "completed" : ""} ${task.claimed ? "claimed" : ""}`,
     }, [
       el("div", { class: "daily-task-copy" }, [
-        el("div", { class: "task-name", text: task.label }),
-        el("div", { class: "task-progress", text: `${progress} · +${task.reward} 金币` }),
+        el("div", { class: "task-title-line" }, [
+          el("span", { class: "task-name", text: task.label }),
+          el("span", { class: "task-progress", text: `${progress} · +${task.reward}` }),
+        ]),
         progressBar(
           task.kind === "words" ? task.progress : (task.progress / 60),
           task.kind === "words" ? task.target : (task.target / 60),
@@ -192,13 +166,19 @@ function petPanel(snapshot) {
       progressBar(value, 100, "green"),
       el("strong", { text: Math.round(value) }),
     ]))),
+    el("div", { class: "pet-room-note" }, [
+      el("span", { class: "pet-room-note-dot" }),
+      el("span", {
+        text: snapshot.studying ? "正在书桌旁陪你学习" : "可以在卧室里自由活动、吃饭和睡觉",
+      }),
+    ]),
   ]);
 }
 
 function quickNav(active = "home") {
-  return el("nav", { class: "buddy-quick-nav" }, QUICK_NAV.map(([key, href, icon, label]) =>
+  return el("nav", { class: "buddy-quick-nav" }, QUICK_NAV.map(([key, href, label]) =>
     el("a", { href, class: key === active ? "active" : "" }, [
-      el("span", { class: "quick-icon", text: icon }),
+      el("span", { class: "quick-icon", html: QUICK_ICONS[key] }),
       el("span", { text: label }),
     ])));
 }
@@ -207,12 +187,12 @@ function placeholderPage(tab, snapshot) {
   const pages = {
     farm: {
       title: "农场",
-      text: "农场将在下一阶段开放。这里会用于开垦土地、种植、浇水和收获。",
+      text: "农场将在下一阶段开放。这里会复用卧室的网格与宠物行为系统，用于种植、浇水和收获。",
       badge: "待开放",
     },
     shop: {
       title: "商店",
-      text: "宠物、家具和种子商店将在第二阶段开放。当前金币已经持久保存。",
+      text: "宠物、家具和种子商店将在后续阶段开放。当前金币已经持久保存。",
       badge: "待开放",
     },
     backpack: {
@@ -222,13 +202,13 @@ function placeholderPage(tab, snapshot) {
     },
     pets: {
       title: "宠物",
-      text: "当前拥有小熊猫。未来可以在宠物商店解锁小猫、小狗和兔子。",
+      text: "当前拥有小熊猫，它已经能在卧室中自主散步并响应喂食、玩耍和休息。",
       badge: "1 只宠物",
     },
     furniture: {
       title: "家具",
-      text: "当前已拥有床、书桌、椅子、窗户和地毯。自由摆放将在第二阶段开放。",
-      badge: "5 件家具",
+      text: "卧室已有 8 件可移动家具。返回家园并点击“布置房间”，即可拖拽摆放。",
+      badge: "8 件家具",
     },
     scenes: {
       title: "场景",
@@ -239,7 +219,7 @@ function placeholderPage(tab, snapshot) {
   const page = pages[tab] || pages.shop;
   return el("section", { class: "placeholder-panel" }, [
     el("div", { class: "placeholder-art" }, [
-      el("img", { src: new URL("../../assets/red-panda.svg", import.meta.url).href, alt: "" }),
+      el("img", { src: new URL("../../assets/red-panda-hero.png?v=20261215-7", import.meta.url).href, alt: "" }),
     ]),
     el("div", { class: "placeholder-copy" }, [
       el("span", { class: "tag", text: page.badge }),
@@ -254,12 +234,98 @@ function placeholderPage(tab, snapshot) {
 export async function render(root, tab = "home") {
   let previousCoins = null;
   let unsubscribe = null;
+  let roomView = null;
+  let homeRoot = null;
+  let stageNode = null;
+  let roomHost = null;
+  let speechNode = null;
+  let studyNode = null;
+  let editToggle = null;
+  let editReset = null;
+  let editHint = null;
+  let editing = false;
 
-  function draw(snapshot = game.snapshot(), preserveScroll = false) {
-    const scrollY = window.scrollY;
+  function refreshEditablePanels(snapshot) {
+    if (!stageNode) return;
+    const daily = stageNode.querySelector(".daily-panel");
+    const pet = stageNode.querySelector(".game-side-card:not(.daily-panel)");
+    if (daily) daily.replaceWith(dailyPanel(snapshot));
+    if (pet) pet.replaceWith(petPanel(snapshot));
+  }
+
+  function syncScene(snapshot) {
+    if (!roomHost || !roomView) return;
+    const action = snapshot.pet.action || "idle";
+    roomHost.dataset.action = action;
+    if (speechNode) speechNode.textContent = PET_ACTION_TEXT[action] || PET_ACTION_TEXT.idle;
+    if (studyNode) studyNode.hidden = !snapshot.studying;
+    const reduced = Boolean(snapshot.world?.settings?.reducedMotion);
+    roomView.setReducedMotion(reduced);
+    roomView.sync(snapshot.world, { petAction: action });
+  }
+
+  function setEditing(next) {
+    editing = Boolean(next);
+    roomView?.setEditing(editing);
+    stageNode?.classList.toggle("is-editing", editing);
+    if (editToggle) {
+      editToggle.textContent = editing ? "完成布置" : "布置房间";
+      editToggle.setAttribute("aria-pressed", editing ? "true" : "false");
+    }
+    if (editReset) editReset.hidden = !editing;
+    if (editHint) editHint.hidden = !editing;
+    if (speechNode) speechNode.hidden = editing;
+  }
+
+  function attachHome(snapshot) {
+    homeRoot = root.querySelector(".buddy-home-shell");
+    stageNode = homeRoot?.querySelector(".buddy-stage-layout");
+    roomHost = homeRoot?.querySelector(".interactive-room");
+    speechNode = homeRoot?.querySelector(".pet-speech");
+    studyNode = homeRoot?.querySelector(".study-indicator");
+    editToggle = homeRoot?.querySelector(".room-edit-toggle");
+    editReset = homeRoot?.querySelector(".room-edit-reset");
+    editHint = homeRoot?.querySelector(".room-edit-hint");
+    if (!stageNode || !roomHost) return;
+
+    roomView?.destroy();
+    roomView = new RoomView(roomHost, {
+      world: snapshot.world,
+      reducedMotion: Boolean(snapshot.world?.settings?.reducedMotion),
+      onPetClick: () => game.interact("pet"),
+      onPetSettled: (position) => game.setPetPosition(position),
+      onMoveFurniture: (id, x, y) => {
+        const result = game.moveFurniture(id, x, y);
+        if (!result.ok) toast(result.message, "err");
+        return result;
+      },
+      onEditingChange: (next) => {
+        editing = next;
+        stageNode.classList.toggle("is-editing", editing);
+        if (editToggle) {
+          editToggle.textContent = editing ? "完成布置" : "布置房间";
+          editToggle.setAttribute("aria-pressed", editing ? "true" : "false");
+        }
+        if (editReset) editReset.hidden = !editing;
+        if (editHint) editHint.hidden = !editing;
+        if (speechNode) speechNode.hidden = editing;
+      },
+    });
+
+    editToggle?.addEventListener("click", () => setEditing(!editing));
+    editReset?.addEventListener("click", () => {
+      if (!window.confirm("把房间家具恢复到默认位置？单词书和学习进度不会受影响。")) return;
+      game.resetRoom();
+      toast("家具已恢复默认位置", "ok");
+    });
+    editToggle?.focus({ preventScroll: true });
+    editToggle?.blur();
+    syncScene(snapshot);
+  }
+
+  function drawInitial(snapshot) {
     const coinGain = previousCoins !== null && snapshot.coins > previousCoins;
     previousCoins = snapshot.coins;
-
     if (tab !== "home") {
       mount(root,
         el("div", { class: "game-page-head" }, [
@@ -275,39 +341,48 @@ export async function render(root, tab = "home") {
         placeholderPage(tab, snapshot),
         quickNav(tab),
       );
-    } else {
-      mount(root,
-        el("div", { class: "game-page-head" }, [
-          el("div", {}, [
-            el("div", { class: "eyebrow", text: "ENGLISH BUDDY · LEARN · GROW · PLAY" }),
-            el("h1", { text: "我的家园" }),
-            el("div", { class: "small muted", text: "认真听单词，和小熊猫一起把房间变得更温馨。" }),
-          ]),
-          el("div", { class: `coin-wallet ${coinGain ? "coin-gain" : ""}` }, [
-            el("span", { class: "coin-dot" }),
-            el("span", { text: `${snapshot.coins} 金币` }),
-            el("a", { class: "coin-plus", href: "#/game/shop", text: "+" }),
-          ]),
-        ]),
-        el("div", { class: "game-layout" }, [
-          dailyPanel(snapshot),
+      return;
+    }
+    mount(root,
+      el("div", { class: "buddy-home-shell" }, [
+        el("div", { class: `buddy-stage-layout coin-mirror ${coinGain ? "coin-gain" : ""}` }, [
           scene(snapshot),
+          dailyPanel(snapshot),
           petPanel(snapshot),
         ]),
-        quickNav("home"),
-        el("div", { class: "game-start-wrap" }, [
-          el("a", { class: "btn primary game-start-btn", href: "#/", text: "开始学习，让小熊猫陪你一起听单词" }),
+        el("div", { class: "buddy-bottom-dock" }, [
+          quickNav("home"),
+          el("a", { class: "game-start-btn", href: "#/" }, [
+            el("span", { class: "game-start-icon", text: "▶" }),
+            el("span", {}, [
+              el("strong", { text: "开始学习" }),
+              el("small", { text: "让小熊猫陪你一起听单词" }),
+            ]),
+          ]),
         ]),
-      );
-    }
-    if (preserveScroll) {
-      requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: "auto" }));
-    }
+      ]),
+    );
+    attachHome(snapshot);
   }
 
-  draw();
-  unsubscribe = game.subscribe((snapshot) => draw(snapshot, true));
+  function update(snapshot) {
+    const coinGain = previousCoins !== null && snapshot.coins > previousCoins;
+    previousCoins = snapshot.coins;
+    if (tab !== "home") {
+      drawInitial(snapshot);
+      return;
+    }
+    stageNode?.classList.toggle("coin-gain", coinGain);
+    refreshEditablePanels(snapshot);
+    syncScene(snapshot);
+  }
+
+  drawInitial(game.snapshot());
+  unsubscribe = game.subscribe(update);
   onUnmount(() => {
     if (unsubscribe) unsubscribe();
+    if (roomView) roomView.destroy();
+    roomView = null;
+    editing = false;
   });
 }

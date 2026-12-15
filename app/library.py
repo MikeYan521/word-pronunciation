@@ -662,7 +662,12 @@ def _sync_words(conn, textbook_id: int, vocabulary: list[dict[str, Any]]) -> Non
     )
 
 
-def add_word(textbook_id: int, chapter_id: int, word: str) -> dict[str, Any]:
+def add_word(
+    textbook_id: int,
+    chapter_id: int,
+    word: str,
+    after_word_id: int | None = None,
+) -> dict[str, Any]:
     lemma = word.strip().lower()
     if not lemma:
         raise ValueError("empty word")
@@ -682,9 +687,28 @@ def add_word(textbook_id: int, chapter_id: int, word: str) -> dict[str, Any]:
             )
             word_id = int(cur.lastrowid)
         conn.execute(
-            "INSERT OR IGNORE INTO chapter_words(chapter_id, word_id, count, pages, forms) VALUES(?,?,0,'[]','{}')",
+            "INSERT OR IGNORE INTO chapter_words(chapter_id, word_id, count, pages, forms, ordinal) "
+            "VALUES(?,?,0,'[]','{}',0)",
             (chapter_id, word_id),
         )
+        rows = conn.execute(
+            "SELECT word_id FROM chapter_words WHERE chapter_id = ? "
+            "ORDER BY ordinal, rowid",
+            (chapter_id,),
+        ).fetchall()
+        ordered = [int(row["word_id"]) for row in rows if int(row["word_id"]) != word_id]
+        insert_at = len(ordered)
+        if after_word_id is not None:
+            try:
+                insert_at = ordered.index(int(after_word_id)) + 1
+            except ValueError as exc:
+                raise ValueError("插入位置不存在，请刷新后重试") from exc
+        ordered.insert(insert_at, word_id)
+        for ordinal, ordered_word_id in enumerate(ordered, start=1):
+            conn.execute(
+                "UPDATE chapter_words SET ordinal = ? WHERE chapter_id = ? AND word_id = ?",
+                (ordinal, chapter_id, ordered_word_id),
+            )
         conn.commit()
         updated = conn.execute("SELECT * FROM words WHERE id = ?", (word_id,)).fetchone()
     return db.word_to_api(updated)

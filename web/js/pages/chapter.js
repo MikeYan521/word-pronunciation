@@ -1,15 +1,15 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261215-2';
+import { api } from '../api.js?v=20261215-3';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261215-2';
+import { navigate } from '../app.js?v=20261215-3';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261215-2';
+         immediateAudioUrl } from '../audio.js?v=20261215-3';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261215-2';
-import { onUnmount } from '../lifecycle.js?v=20261215-2';
-import { game } from '../core/game.js?v=20261215-2';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261215-3';
+import { onUnmount } from '../lifecycle.js?v=20261215-3';
+import { game } from '../core/game.js?v=20261215-3';
 
 const state = {
   words: [],
@@ -70,7 +70,7 @@ export async function render(root, chapterId) {
     mount(companionHost,
       el('img', {
         class: 'companion-pet',
-        src: new URL('../../assets/red-panda.svg', import.meta.url).href,
+        src: new URL('../../assets/red-panda-hero.png?v=20261215-7', import.meta.url).href,
         alt: '',
       }),
       el('div', { class: 'companion-copy' }, [

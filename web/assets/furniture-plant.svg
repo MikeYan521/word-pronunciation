@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 430">
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#91bd76"/><stop offset=".6" stop-color="#6c9e5c"/><stop offset="1" stop-color="#477a48"/>
+    </linearGradient>
+    <linearGradient id="greenDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d9e62"/><stop offset="1" stop-color="#346446"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-20%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#6b412f" flood-opacity=".23"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="114" cy="406" rx="90" ry="18" fill="#57392c" opacity=".2"/>
+    <path d="M113 169 C55 94 73 12 104 0 C134 48 146 117 124 190 Z" fill="url(#greenDark)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M126 164 C133 72 177 20 210 24 C208 87 182 141 137 185 Z" fill="url(#green)" stroke="#3c6844" stroke-width="5"/>
+    <path d="M120 186 C79 119 34 119 25 146 C38 201 80 235 129 222 Z" fill="#74a366" stroke="#3c6844" stroke-width="5"/>
+    <path d="M132 192 C141 108 190 89 219 111 C201 160 174 207 141 220 Z" fill="#82ae70" stroke="#3c6844" stroke-width="5"/>
+    <path d="M99 172 C78 102 88 55 100 33 M134 167 C146 102 167 61 190 41" fill="none" stroke="#c2d7a0" stroke-width="4" opacity=".45"/>
+    <path d="M68 218 H175 L160 391 H83 Z" fill="#f2cdb0" stroke="#a67055" stroke-width="6"/>
+    <ellipse cx="121" cy="218" rx="58" ry="14" fill="#f8ddc5" stroke="#a67055" stroke-width="5"/>
+    <path d="M86 268 Q121 282 156 266 M88 342 Q121 352 157 340" fill="none" stroke="#d7a88c" stroke-width="5" opacity=".65"/>
+  </g>
+</svg>

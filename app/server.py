@@ -279,7 +279,17 @@ def api_chapter_add_word(handler, chapter_id: str) -> None:
         error(handler, "请输入单词")
         return
     chapter = library.get_chapter(int(chapter_id))
-    created = library.add_word(chapter["textbook_id"], int(chapter_id), word)
+    after_word_id = body.get("after_word_id")
+    try:
+        created = library.add_word(
+            chapter["textbook_id"],
+            int(chapter_id),
+            word,
+            int(after_word_id) if after_word_id not in (None, "") else None,
+        )
+    except ValueError as exc:
+        error(handler, str(exc))
+        return
     json_response(handler, created, 201)
 
 
