@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node tools/netlify-prepare.mjs",
     "vendor": "node tools/fetch-vendor.mjs",
-    "dev": "npx --yes netlify-cli dev"
+    "serve": "python tools/serve_static.py 8080"
   },
   "license": "MIT"
 }
