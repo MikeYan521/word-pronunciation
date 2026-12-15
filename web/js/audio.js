@@ -8,7 +8,7 @@
 // * Speech synthesis is only ever used as an explicitly-labelled fallback, and
 //   only when the device really has an en-GB / en-US voice.
 
-import { api, audioUrlFor, backendMode } from './api.js?v=20261211-1';
+import { api, audioUrlFor, backendMode } from './api.js?v=20261215-2';
 import { toast } from './ui.js';
 
 const player = new Audio();
@@ -17,6 +17,7 @@ player.preload = 'auto';
 let currentButton = null;
 let loopPaused = false;
 let lastPlaybackNoticeAt = 0;
+let playbackMeta = null;
 
 // 循环播放等待器：playAndWait() 用它把"本段播完(ended)"变成 Promise
 let pendingClip = null;
@@ -73,12 +74,51 @@ function notifyPlaybackError(message) {
   toast(message, 'err');
 }
 
+function dispatchAudioEvent(name, detail) {
+  if (typeof window === 'undefined' || typeof window.dispatchEvent !== 'function') return;
+  window.dispatchEvent(new CustomEvent(name, { detail }));
+}
+
+function beginPlaybackTracking(meta) {
+  if (!meta || meta.wordId === undefined || meta.wordId === null) {
+    playbackMeta = null;
+    return;
+  }
+  playbackMeta = {
+    wordId: meta.wordId,
+    lemma: meta.lemma || '',
+    accent: meta.accent || '',
+    startedAt: Date.now(),
+  };
+  dispatchAudioEvent('wordbook:audio-start', { ...playbackMeta });
+}
+
+function finishPlaybackTracking() {
+  if (!playbackMeta) return;
+  const measured = Number(player.duration);
+  const seconds = Number.isFinite(measured) && measured > 0
+    ? measured
+    : Number(player.currentTime) || 0;
+  dispatchAudioEvent('wordbook:audio-ended', {
+    ...playbackMeta,
+    seconds,
+  });
+  playbackMeta = null;
+}
+
+function clearPlaybackTracking(notify = false) {
+  playbackMeta = null;
+  if (notify) dispatchAudioEvent('wordbook:audio-stopped', {});
+}
+
 player.addEventListener('ended', () => {
   clearButton(currentButton);
   currentButton = null;
+  finishPlaybackTracking();
   settlePending('resolve', 'ended');
 });
 player.addEventListener('error', () => {
+  clearPlaybackTracking(true);
   settlePending('reject', new Error('audio-error'));
   if (!currentButton) {
     notifyPlaybackError('音频加载失败，请检查网络后重新点击');
@@ -99,6 +139,7 @@ export function stopAudio() {
   player.pause();
   clearButton(currentButton);
   currentButton = null;
+  clearPlaybackTracking(true);
   settlePending('reject', 'stopped');
 }
 
@@ -115,7 +156,7 @@ function settlePending(kind, value) {
  * 循环播放用它来驱动"播完 → 间隔 → 下一段"，不靠估算音频长度。
  * 暂停时不会 resolve（音频没播完），恢复后会自然继续。
  */
-export async function playAndWait(url, button) {
+export async function playAndWait(url, button, meta = null) {
   if (!url) throw new Error('missing-url');
   settlePending('reject', 'superseded');
   loopPaused = false;
@@ -139,6 +180,7 @@ export async function playAndWait(url, button) {
       keepPending: true,
       restartFromBeginning: true,
       token,
+      meta,
     });
     if (!started) throw new Error('play-failed');
     return await completion;
@@ -218,12 +260,14 @@ async function reloadForReplay(media) {
 export function pauseAudio() {
   loopPaused = true;
   try { player.pause(); } catch (_) { /* ignore */ }
+  if (playbackMeta) dispatchAudioEvent('wordbook:audio-paused', { ...playbackMeta });
 }
 
 export async function resumeAudio() {
   loopPaused = false;
   try {
     await player.play();
+    if (playbackMeta) dispatchAudioEvent('wordbook:audio-resumed', { ...playbackMeta });
     return true;
   } catch (_) {
     return false;
@@ -234,7 +278,7 @@ export async function playUrl(
   url,
   button,
   forceReload = false,
-  { keepPending = false, restartFromBeginning = false, token = null } = {},
+  { keepPending = false, restartFromBeginning = false, token = null, meta = null } = {},
 ) {
   if (!url) return false;
   if (button && button.disabled && !forceReload) return false;
@@ -258,12 +302,14 @@ export async function playUrl(
     if (button) button.classList.add('playing');
     try {
       await player.play();
+      beginPlaybackTracking(meta);
       return true;
     } catch (err) {
       // 再试一次：先 load() 再播（移动端 Safari/Chrome 在资源被释放后常见）
       try {
         player.load();
         await player.play();
+        beginPlaybackTracking(meta);
         return true;
       } catch (err2) {
         clearButton(button);
@@ -289,6 +335,7 @@ export async function playUrl(
   if (token !== null && loopPaused) return true;
   try {
     await player.play();
+    beginPlaybackTracking(meta);
     if (button) {
       button.classList.remove('loading');
       button.classList.add('playing');
@@ -451,8 +498,9 @@ export async function playWordAudio(word, accent, button) {
   if (accent !== 'uk' && accent !== 'us') return;
   const target = button || null;
   const immediate = immediateAudioUrl(word, accent, target);
+  const meta = { wordId: word.id, lemma: word.lemma || word.display, accent };
   if (immediate) {
-    const started = await playUrl(immediate.url, target);
+    const started = await playUrl(immediate.url, target, false, { meta });
     if (!started) notifyPlaybackError('播放失败，请重新点击该单词');
     return;
   }
@@ -466,7 +514,7 @@ export async function playWordAudio(word, accent, button) {
     toast(`“${(word && word.lemma) || ''}” 没有${accent === 'uk' ? '英式' : '美式'}录音`, 'err');
     return;
   }
-  const started = await playUrl(resolved.url, target);
+  const started = await playUrl(resolved.url, target, false, { meta });
   if (!started) notifyPlaybackError('播放失败，请重新点击该单词');
 }
 

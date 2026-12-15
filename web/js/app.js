@@ -1,13 +1,15 @@
 // Bootstrap: health chip + hash router.
 
-import { api } from './api.js?v=20261211-1';
-import * as home from './pages/home.js?v=20261211-1';
-import * as book from './pages/book.js?v=20261211-1';
-import * as parsePage from './pages/parse.js?v=20261211-1';
-import * as chapter from './pages/chapter.js?v=20261211-1';
-import * as word from './pages/word.js?v=20261211-1';
-import * as stats from './pages/stats.js?v=20261211-1';
-import { runUnmount } from './lifecycle.js?v=20261211-1';
+import { api } from './api.js?v=20261215-2';
+import * as home from './pages/home.js?v=20261215-2';
+import * as book from './pages/book.js?v=20261215-2';
+import * as parsePage from './pages/parse.js?v=20261215-2';
+import * as chapter from './pages/chapter.js?v=20261215-2';
+import * as word from './pages/word.js?v=20261215-2';
+import * as stats from './pages/stats.js?v=20261215-2';
+import * as gamePage from './pages/game.js?v=20261215-2';
+import { runUnmount } from './lifecycle.js?v=20261215-2';
+import { initGameTracking } from './core/game.js?v=20261215-2';
 
 const view = document.getElementById('view');
 
@@ -18,6 +20,7 @@ const routes = [
   [/^\/book\/(\d+)$/, (id) => book.render(view, Number(id))],
   [/^\/chapter\/(\d+)$/, (id) => chapter.render(view, Number(id))],
   [/^\/word\/(\d+)$/, (id) => word.render(view, Number(id))],
+  [/^\/game(?:\/(pets|furniture|shop|backpack|scenes|farm))?\/?$/, (tab) => gamePage.render(view, tab || "home")],
   [/^\/stats\/?$/, (q) => stats.render(view, q)],
 ];
 
@@ -34,9 +37,13 @@ function parseHash() {
 }
 
 function setActiveNav(path) {
-  const key = path.startsWith('/stats') ? 'stats'
-      : path.startsWith('/book') || path.startsWith('/chapter') || path.startsWith('/parse') || path.startsWith('/books') ? 'books'
-        : 'home';
+  const key = path.startsWith('/game/farm') ? 'farm'
+      : path.startsWith('/game/shop') ? 'shop'
+      : path.startsWith('/game/backpack') ? 'backpack'
+      : path.startsWith('/game') ? 'game'
+      : path.startsWith('/stats') ? 'stats'
+      : path.startsWith('/book') || path.startsWith('/chapter') || path.startsWith('/parse') || path.startsWith('/books') ? 'learning'
+        : 'learning';
   document.querySelectorAll('#main-nav a').forEach((a) => {
     a.classList.toggle('active', a.dataset.nav === key);
   });
@@ -46,6 +53,7 @@ async function handleRoute() {
   const { path, params } = parseHash();
   runUnmount();                 // 清理上一页的定时器 / 音频任务 / 事件
   setActiveNav(path);
+  view.classList.toggle('game-view', path.startsWith('/game'));
   window.scrollTo({ top: 0 });
   for (const [pattern, handler] of routes) {
     const match = path.match(pattern);
@@ -78,6 +86,7 @@ async function health() {
 }
 
 window.addEventListener('hashchange', handleRoute);
+initGameTracking();
 window.addEventListener('DOMContentLoaded', () => {
   health();
   handleRoute();

@@ -1,14 +1,15 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261211-1';
+import { api } from '../api.js?v=20261215-2';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261211-1';
+import { navigate } from '../app.js?v=20261215-2';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261211-1';
+         immediateAudioUrl } from '../audio.js?v=20261215-2';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261211-1';
-import { onUnmount } from '../lifecycle.js?v=20261211-1';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261215-2';
+import { onUnmount } from '../lifecycle.js?v=20261215-2';
+import { game } from '../core/game.js?v=20261215-2';
 
 const state = {
   words: [],
@@ -43,6 +44,7 @@ export async function render(root, chapterId) {
 
   const book = chapter.textbook || {};
   const listHost = el('div', { class: 'word-list' });
+  const companionHost = el('div', { class: 'study-companion' });
   let searchTimer = null;
 
   const searchInput = el('input', {
@@ -62,6 +64,24 @@ export async function render(root, chapterId) {
       jumpToSearchWord(searchInput.value.trim().toLowerCase());
     }
   });
+
+  function drawCompanion(snapshot = game.snapshot()) {
+    const studying = Boolean(snapshot.studying);
+    mount(companionHost,
+      el('img', {
+        class: 'companion-pet',
+        src: new URL('../../assets/red-panda.svg', import.meta.url).href,
+        alt: '',
+      }),
+      el('div', { class: 'companion-copy' }, [
+        el('strong', { text: studying ? '小熊猫正在陪你听单词' : '小熊猫在书桌旁等你' }),
+        el('span', {
+          class: 'tiny muted',
+          text: `今日已听 ${snapshot.daily.words.length} 个词 · ${Math.floor(snapshot.daily.seconds / 60)} 分钟 · ${snapshot.coins} 金币`,
+        }),
+      ]),
+    );
+  }
 
   async function addWordAt(value, afterWord) {
     const created = await api.addWord(chapter.id, value, {
@@ -721,11 +741,12 @@ export async function render(root, chapterId) {
   const loop = new LoopController({
     playClip: async (word, accent) => {
       const immediate = immediateAudioUrl(word, accent);
-      if (immediate) return playAndWait(immediate.url, null);
+      const meta = { wordId: word.id, lemma: word.lemma || word.display, accent };
+      if (immediate) return playAndWait(immediate.url, null, meta);
       const resolved = await resolveAudioUrl(word, accent);
       if (resolved.retry) throw new Error('网络异常');
       if (resolved.missing || !resolved.url) throw new Error('没有可用音频');
-      return playAndWait(resolved.url, null);
+      return playAndWait(resolved.url, null, meta);
     },
     pauseClip: pauseAudio,
     resumeClip: resumeAudio,
@@ -750,6 +771,9 @@ export async function render(root, chapterId) {
   updateLoopControls(loop.snapshot(), null);
 
   onUnmount(() => loop.stop());
+  const unsubscribeGame = game.subscribe(drawCompanion);
+  onUnmount(unsubscribeGame);
+  drawCompanion();
 
   mount(root,
     el('div', { class: 'crumbs' }, [
@@ -777,6 +801,7 @@ export async function render(root, chapterId) {
         }),
       ]),
     ]),
+    companionHost,
     loopPanel,
     el('div', { class: 'pixel-panel chapter-words' }, [listHost]),
   );

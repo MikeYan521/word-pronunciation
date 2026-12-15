@@ -266,6 +266,12 @@ let trackingStarted = false;
 export function initGameTracking() {
   if (trackingStarted || typeof window === "undefined") return;
   trackingStarted = true;
+  const updateTopCoins = (snapshot = game.snapshot()) => {
+    const node = typeof document !== "undefined" ? document.getElementById("top-coin-count") : null;
+    if (node) node.textContent = String(snapshot.coins);
+  };
+  game.subscribe(updateTopCoins);
+  updateTopCoins();
   window.addEventListener("wordbook:audio-start", () => game.setStudying(true));
   window.addEventListener("wordbook:audio-resumed", () => game.setStudying(true));
   window.addEventListener("wordbook:audio-paused", () => game.setStudying(false));

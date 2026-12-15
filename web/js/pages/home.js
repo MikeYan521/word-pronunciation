@@ -1,6 +1,6 @@
-import { api } from '../api.js?v=20261211-2';
+import { api } from '../api.js?v=20261215-2';
 import { el, mount, toast, progressBar, loadingCard, confirmDialog } from '../ui.js';
-import { navigate } from '../app.js?v=20261211-2';
+import { navigate } from '../app.js?v=20261215-2';
 
 function bookCard(book, onChange) {
   const learned = book.learned_count || 0;
@@ -71,6 +71,31 @@ function importPanel() {
     }
   });
 
+  async function restoreBuiltInBook() {
+    status.textContent = '正在恢复《词汇真经》…';
+    try {
+      const url = new URL('../../sample/词汇真经.wordbook.json', import.meta.url);
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`站点未包含词表（HTTP ${res.status}）`);
+      const payload = await res.json();
+      const title = payload.book?.title || '词汇真经';
+      const existing = (await api.listTextbooks()).textbooks
+        .find((book) => book.title === title);
+      if (existing) {
+        toast('已找到《词汇真经》，正在打开', 'ok');
+        navigate(`/book/${existing.id}`);
+        return;
+      }
+      const result = await api.importTextbook(payload);
+      const bookId = result.textbook ? result.textbook.id : result.textbook_id;
+      toast('《词汇真经》已恢复', 'ok');
+      if (bookId) navigate(`/book/${bookId}`);
+    } catch (err) {
+      status.textContent = `恢复失败：${err.message}`;
+      toast(`恢复失败：${err.message}`, 'err');
+    }
+  }
+
   return el('section', { class: 'pixel-panel import-panel' }, [
     el('div', { class: 'panel-title' }, [
       el('span', { class: 'pixel-cube blue', 'aria-hidden': 'true' }),
@@ -89,6 +114,11 @@ function importPanel() {
         class: 'btn primary',
         text: '选择 JSON 文件',
         onclick: () => input.click(),
+      }),
+      el('button', {
+        class: 'btn',
+        text: '恢复《词汇真经》',
+        onclick: restoreBuiltInBook,
       }),
     ]),
     input,
