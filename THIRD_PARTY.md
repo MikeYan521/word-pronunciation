@@ -7,6 +7,7 @@
 | --- | --- | --- | --- |
 | ipa-dict 音标数据 | `web/data/ipa/en_UK.txt`、`en_US.txt` | **MIT** | 英式 65,119 条 / 美式 125,927 条。许可证全文见 `web/data/ipa/LICENSE-ipa-dict.txt`。来源：<https://github.com/open-dict-data/ipa-dict> |
 | pdf.js | `web/vendor/pdfjs/` | **Apache-2.0** | 浏览器内解析 PDF。许可证全文见 `web/vendor/pdfjs/LICENSE`。 |
+| Lowin 登录/注册界面 | `web/vendor/lowin/`、`web/js/pages/account-page.js` | **MIT**，Copyright (c) 2018 itskodinger | 独立登录/注册卡片与翻转动画，已中文化并适配项目配色。许可证全文见 `web/vendor/lowin/LICENSE.txt`。来源：<https://github.com/nauvalazhar/lowin> |
 | tesseract.js（可选） | 不在仓库内，运行时按需从 CDN 加载 | Apache-2.0 | 仅扫描版 OCR 时加载 |
 | Free Dictionary API（可选） | 服务端函数调用 <https://dictionaryapi.dev> | MIT 项目 | 音频来自 Wiktionary / 维基媒体 |
 

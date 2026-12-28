@@ -1,6 +1,6 @@
-import { DEFAULT_OBJECT_IDS, makeDefaultObject } from "./catalog.js?v=20261228-1";
-import { activePet, normalizeWorld, updateActivePet } from "./schema.js?v=20261228-1";
-import { canPlaceObject, clamp, nearestWalkable } from "./room-grid.js?v=20261228-1";
+import { DEFAULT_OBJECT_IDS, makeDefaultObject } from "./catalog.js?v=20261228-2";
+import { activePet, normalizeWorld, updateActivePet } from "./schema.js?v=20261228-2";
+import { canPlaceObject, clamp, nearestWalkable } from "./room-grid.js?v=20261228-2";
 
 const INTERACTIONS = {
   pet: { action: "happy", mood: 4, bond: 2 },

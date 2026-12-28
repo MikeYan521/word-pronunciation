@@ -1,4 +1,4 @@
-import { FURNITURE_CATALOG, ROOM } from "./catalog.js?v=20261228-1";
+import { FURNITURE_CATALOG, ROOM } from "./catalog.js?v=20261228-2";
 
 export const GRID_SNAP = 0.25;
 

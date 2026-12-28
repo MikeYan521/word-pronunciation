@@ -1,0 +1,273 @@
+/*
+ * Lowin login/register card and 3D flip animation.
+ * Source: https://github.com/nauvalazhar/lowin (MIT)
+ * Copyright (c) 2018 itskodinger
+ * Adapted to the English Buddy palette and dedicated account page.
+ */
+
+body.auth-page-active {
+	margin: 0;
+	overflow-x: hidden;
+	background:
+		radial-gradient(circle at 50% 18%, rgba(96, 124, 115, .11), transparent 34rem),
+		#f7f6f2;
+}
+body.auth-page-active .topbar,
+body.auth-page-active .game-statusbar {
+	display: none;
+}
+body.auth-page-active #app { min-height: 100vh; }
+body.auth-page-active .view {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lowin {
+	--lowin-primary: #607c73;
+	--lowin-grey: rgba(96, 124, 115, .075);
+	--lowin-dark: rgba(39, 48, 45, .78);
+	--lowin-semidark: rgba(92, 109, 102, .72);
+	position: relative;
+	min-height: 100vh;
+	margin: 0;
+	padding: 72px 16px 40px;
+	text-align: center;
+	font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+	font-size: 14px;
+}
+.lowin * { box-sizing: border-box; }
+.lowin a {
+	color: var(--lowin-primary);
+	text-decoration: none;
+	border-bottom: 1px dashed rgba(96, 124, 115, .48);
+	padding-bottom: 2px;
+}
+.lowin button,
+.lowin input { font: inherit; }
+
+.lowin-home {
+	position: absolute;
+	top: 22px;
+	left: 26px;
+	padding: 8px 13px;
+	border-bottom: 0 !important;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .72);
+	box-shadow: 0 2px 12px rgba(39, 48, 45, .06);
+	font-weight: 600;
+}
+.lowin-home:hover { background: #fff; }
+
+.lowin .lowin-brand {
+	overflow: hidden;
+	width: 100px;
+	height: 100px;
+	margin: 0 auto -50px;
+	padding: 10px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 40px rgba(0, 0, 0, .08);
+	position: relative;
+	z-index: 2;
+}
+.lowin .lowin-brand img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: 50%;
+}
+.lowin .lowin-wrapper {
+	position: relative;
+	width: 380px;
+	max-width: 100%;
+	min-height: 0;
+	margin: 0 auto;
+	height: 100%;
+	perspective: 1000px;
+	transition: all 1s;
+}
+.lowin .lowin-box {
+	position: absolute;
+	left: 0;
+	width: 100%;
+}
+.lowin .lowin-box-inner {
+	padding: 60px 28px 26px;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 7px 28px rgba(39, 48, 45, .10);
+	text-align: left;
+}
+.lowin .lowin-box::after {
+	content: " ";
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 0 25px rgba(0, 0, 0, .08);
+	transform: translate(0, -92.6%) scale(.88);
+	z-index: -1;
+}
+.lowin .lowin-box.lowin-flip {
+	display: none;
+	opacity: 0;
+	transform: rotate3d(0, 1, 0, -180deg);
+}
+.lowin .lowin-box p {
+	margin: 0 0 24px;
+	color: var(--lowin-semidark);
+	font-size: 15px;
+	font-weight: 700;
+	text-align: center;
+}
+.lowin .lowin-box .lowin-group { margin-bottom: 24px; }
+.lowin .lowin-box label {
+	display: inline-block;
+	width: 100%;
+	margin-bottom: 6px;
+	color: var(--lowin-semidark);
+	font-weight: 700;
+}
+.lowin .lowin-box .lowin-input {
+	width: 100%;
+	min-height: 48px;
+	padding: 13px 16px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	outline: 0;
+	background: var(--lowin-grey);
+	color: var(--lowin-dark);
+	transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.lowin .lowin-box .lowin-input:focus {
+	border-color: rgba(96, 124, 115, .45);
+	background: #fff;
+	box-shadow: 0 0 0 3px rgba(96, 124, 115, .10);
+}
+.lowin .lowin-box .lowin-btn {
+	display: inline-block;
+	width: 100%;
+	padding: 14px 15px;
+	border: 0;
+	border-radius: 5px;
+	outline: 0;
+	background: var(--lowin-primary);
+	box-shadow: 0 2px 8px rgba(96, 124, 115, .42);
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all .25s;
+}
+.lowin .lowin-box .lowin-btn:hover:not(:disabled) {
+	opacity: .92;
+	transform: translateY(-1px);
+}
+.lowin .lowin-box .lowin-btn:active:not(:disabled) { box-shadow: none; transform: none; }
+.lowin .lowin-box .lowin-btn:disabled { opacity: .55; cursor: not-allowed; }
+.lowin .text-foot {
+	margin-top: 20px;
+	padding: 10px 0 0;
+	color: var(--lowin-semidark);
+	font-weight: 700;
+	text-align: center;
+}
+.lowin .lowin-error {
+	min-height: 21px;
+	margin: -7px 0 14px;
+	color: #a65f5f;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+.lowin .lowin-notice {
+	display: none;
+	margin: 0 0 18px;
+	padding: 10px 12px;
+	border: 1px solid #ead8c1;
+	border-radius: 5px;
+	background: #f8f0e5;
+	color: #8b6739;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.65;
+	text-align: left;
+}
+.lowin .lowin-notice.show { display: block; }
+.lowin .lowin-footer {
+	margin: 30px 0 0;
+	color: var(--lowin-semidark);
+	font-size: 12px;
+	font-weight: 700;
+	text-align: center;
+}
+
+/* Flip animation adapted from Lowin. */
+.lowin .lowin-box.lowin-animated,
+.lowin .lowin-box.lowin-animatedback,
+.lowin .lowin-box.lowin-animated-flip,
+.lowin .lowin-box.lowin-animated-flipback,
+.lowin .lowin-brand.lowin-animated {
+	animation-duration: 1s;
+	animation-fill-mode: forwards;
+	animation-timing-function: ease-in-out;
+}
+.lowin .lowin-box.lowin-animated {
+	animation-name: LowinAnimated;
+}
+.lowin .lowin-box.lowin-animatedback {
+	animation-name: LowinAnimatedBack;
+}
+.lowin .lowin-box.lowin-animated-flip {
+	animation-name: LowinAnimatedFlip;
+}
+.lowin .lowin-box.lowin-animated-flipback {
+	animation-name: LowinAnimatedFlipBack;
+}
+.lowin .lowin-brand.lowin-animated {
+	animation-name: LowinBrandAnimated;
+}
+
+@keyframes LowinAnimated {
+	0% { transform: rotate3d(0, 1, 0, 0deg); }
+	99% { opacity: 1; }
+	100% { opacity: 0; transform: rotate3d(0, 1, 0, 180deg); }
+}
+@keyframes LowinAnimatedBack {
+	0% { opacity: 0; transform: rotate3d(0, 1, 0, 180deg); }
+	99% { opacity: 1; }
+	100% { opacity: 1; transform: rotate3d(0, 1, 0, 0deg); }
+}
+@keyframes LowinAnimatedFlip {
+	0% { opacity: 0; transform: rotate3d(0, 1, 0, -180deg); }
+	99% { opacity: 1; }
+	100% { opacity: 1; transform: rotate3d(0, 1, 0, 0deg); }
+}
+@keyframes LowinAnimatedFlipBack {
+	0% { opacity: 1; transform: rotate3d(0, 1, 0, 0deg); }
+	95% { opacity: 0; }
+	100% { opacity: 0; transform: rotate3d(0, 1, 0, -180deg); }
+}
+@keyframes LowinBrandAnimated {
+	0% { transform: translate(0, 0); }
+	50% { transform: translate(0, -120px); }
+	100% { transform: translate(0, 0); }
+}
+
+@media screen and (max-width: 520px) {
+	.lowin { padding: 66px 14px 32px; }
+	.lowin .lowin-wrapper { width: 100%; }
+	.lowin .lowin-box-inner { padding: 58px 22px 24px; }
+	.lowin-home { top: 14px; left: 14px; }
+	.lowin .lowin-footer { margin-bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lowin .lowin-wrapper,
+	.lowin .lowin-box,
+	.lowin .lowin-brand { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

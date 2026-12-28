@@ -1,6 +1,6 @@
-import { api } from '../api.js?v=20261228-1';
+import { api } from '../api.js?v=20261228-2';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261228-1';
+import { navigate } from '../app.js?v=20261228-2';
 
 export async function render(root, textbookId) {
   mount(root, loadingCard('正在读取单词书…'));

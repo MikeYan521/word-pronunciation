@@ -5,7 +5,7 @@
 //
 // 两种实现的对外方法完全一致，页面代码无需感知差异。
 
-import { apiUrl, audioApiUrl, getApiBase } from "./runtime.js?v=20261228-1";
+import { apiUrl, audioApiUrl, getApiBase } from "./runtime.js?v=20261228-2";
 
 let implPromise = null;
 let implMode = null;

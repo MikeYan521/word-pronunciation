@@ -1,15 +1,15 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261228-1';
+import { api } from '../api.js?v=20261228-2';
 import { el, mount, toast, loadingCard, modal, confirmDialog } from '../ui.js';
-import { navigate } from '../app.js?v=20261228-1';
+import { navigate } from '../app.js?v=20261228-2';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261228-1';
+         immediateAudioUrl } from '../audio.js?v=20261228-2';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261228-1';
-import { onUnmount } from '../lifecycle.js?v=20261228-1';
-import { game } from '../core/game.js?v=20261228-1';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261228-2';
+import { onUnmount } from '../lifecycle.js?v=20261228-2';
+import { game } from '../core/game.js?v=20261228-2';
 
 const state = {
   words: [],

@@ -3,7 +3,7 @@
 
 import {
   apiUrl, getAuthToken, clearSession,
-} from './runtime.js?v=20261228-1';
+} from './runtime.js?v=20261228-2';
 
 async function request(method, url, body, options = {}) {
   const init = { method, headers: {} };

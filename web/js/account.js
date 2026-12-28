@@ -1,10 +1,11 @@
-// Account chip + email/password dialogs + lightweight client preference sync.
+// Account chip, authenticated summary and lightweight client preference sync.
+// The dedicated login/register screen lives in pages/account-page.js.
 
-import { api, backend, backendMode } from './api.js?v=20261228-1';
-import { el, modal, mount, toast } from './ui.js?v=20261228-1';
+import { api, backend, backendMode } from './api.js?v=20261228-2';
+import { el, modal, toast } from './ui.js?v=20261228-2';
 import {
-  clearSession, getApiBase, readSession, writeSession,
-} from './runtime.js?v=20261228-1';
+  clearSession, readSession, writeSession,
+} from './runtime.js?v=20261228-2';
 
 const GUEST_SNAPSHOT_KEY = "wordbook.account.guest.snapshot.v1";
 const STATE_KEYS = {
@@ -18,7 +19,6 @@ let backendError = "";
 let syncTimer = null;
 let syncing = false;
 let syncAgain = false;
-let authDialogOpen = false;
 let suspendAutoSync = false;
 
 function collectClientState() {
@@ -109,158 +109,13 @@ function renderAccountChip() {
     chip.title = `已登录：${session.user.email} · 数据已开启账号同步`;
   } else {
     label.textContent = '登录 / 注册';
-    chip.title = '使用邮箱注册或登录，在不同设备同步学习数据';
+    chip.title = '进入登录或注册页面，在不同设备同步学习数据';
   }
-}
-
-function field(labelText, input) {
-  return el('label', { class: 'auth-field' }, [
-    el('span', { class: 'auth-label', text: labelText }),
-    input,
-  ]);
-}
-
-function showAccountUnavailable() {
-  modal({
-    title: '账号服务未连接',
-    body: el('div', { class: 'auth-note' }, [
-      el('p', { text: '当前页面运行在浏览器本地模式，数据只保存在这个浏览器中。' }),
-      el('p', { text: '要启用邮箱账号和跨设备同步，需要启动项目的 Python 服务，并在 web/config.js 中把 apiBase 配置为账号后端的 HTTPS 地址。' }),
-      el('p', { class: 'small muted', text: backendError || `当前 apiBase：${getApiBase() || '（同源）'}` }),
-    ]),
-  });
-}
-
-function showAuthDialog(initialMode = 'login') {
-  if (authDialogOpen) return;
-  authDialogOpen = true;
-  let mode = initialMode;
-  let busy = false;
-
-  const emailInput = el('input', {
-    type: 'email', name: 'email', placeholder: 'name@qq.com',
-    autocomplete: 'username', inputmode: 'email', required: true,
-  });
-  const passwordInput = el('input', {
-    type: 'password', name: 'password', placeholder: '至少 8 个字符',
-    autocomplete: 'current-password', minlength: '8', maxlength: '256', required: true,
-  });
-  const confirmInput = el('input', {
-    type: 'password', name: 'password_confirm', placeholder: '再次输入密码',
-    autocomplete: 'new-password', minlength: '8', maxlength: '256',
-  });
-  const confirmField = field('确认密码', confirmInput);
-  const errorBox = el('div', { class: 'auth-error', role: 'alert' });
-  const submit = el('button', { class: 'btn primary auth-submit', type: 'submit' });
-  const switchButton = el('button', { class: 'auth-switch', type: 'button' });
-  const intro = el('p', { class: 'small muted auth-intro' });
-  const form = el('form', { class: 'auth-form' }, [
-    intro,
-    field('邮箱', emailInput),
-    field('密码', passwordInput),
-    confirmField,
-    errorBox,
-    submit,
-    switchButton,
-  ]);
-
-  function syncMode(clearError = true) {
-    const registering = mode === 'register';
-    confirmField.hidden = !registering;
-    confirmInput.required = registering;
-    passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
-    submit.textContent = registering ? '注册并登录' : '登录';
-    intro.textContent = registering
-      ? '创建应用自己的账号。密码只以加盐哈希保存，不会保存明文。'
-      : '登录后，单词书、收藏、掌握状态和学习记录会在不同设备间同步。';
-    switchButton.textContent = registering ? '已有账号？去登录' : '还没有账号？用邮箱注册';
-    document.getElementById('modal-title').textContent = registering ? '邮箱注册' : '账号登录';
-    if (clearError) errorBox.textContent = '';
-  }
-
-  switchButton.addEventListener('click', () => {
-    if (busy) return;
-    mode = mode === 'login' ? 'register' : 'login';
-    syncMode();
-    emailInput.focus();
-  });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (busy) return;
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) {
-      errorBox.textContent = '请输入邮箱和密码';
-      return;
-    }
-    if (mode === 'register' && password !== confirmInput.value) {
-      errorBox.textContent = '两次输入的密码不一致';
-      return;
-    }
-    busy = true;
-    suspendAutoSync = true;
-    if (syncTimer) {
-      clearTimeout(syncTimer);
-      syncTimer = null;
-    }
-    submit.disabled = true;
-    switchButton.disabled = true;
-    errorBox.textContent = '';
-    submit.textContent = mode === 'register' ? '正在注册…' : '正在登录…';
-    try {
-      stashGuestState();
-      const result = mode === 'register'
-        ? await api.register(email, password)
-        : await api.login(email, password);
-      session = { token: result.token, user: result.user };
-      writeSession(session);
-      if (mode === 'register') {
-        // Queue is cleared inside flushAccountState, so the periodic pet
-        // autosave cannot race the first sync on the same connection.
-        try { await flushAccountState(); } catch (syncError) {
-          console.warn('首次同步将在稍后重试：', syncError);
-        }
-      } else {
-        const remote = await api.getAccountState();
-        const remoteState = remote?.state || {};
-        if (Object.keys(remoteState).length) applyClientState(remoteState);
-        else await flushAccountState();
-      }
-      dialog.close();
-      toast(mode === 'register' ? '注册成功，已登录并开启同步' : '登录成功，正在同步数据', 'ok');
-      location.reload();
-    } catch (err) {
-      suspendAutoSync = false;
-      errorBox.textContent = err.message || '操作失败，请稍后再试';
-    } finally {
-      busy = false;
-      submit.disabled = false;
-      switchButton.disabled = false;
-      syncMode(false);
-    }
-  });
-
-  const dialog = modal({ title: '账号登录', body: form, actions: [] });
-  const host = document.getElementById('modal-host');
-  const observer = new MutationObserver(() => {
-    if (host.classList.contains('hidden')) {
-      authDialogOpen = false;
-      observer.disconnect();
-    }
-  });
-  observer.observe(host, { attributes: true, attributeFilter: ['class'] });
-  syncMode();
-  queueMicrotask(() => emailInput.focus());
 }
 
 function showAccountDialog() {
-  if (!accountAvailable) {
-    showAccountUnavailable();
-    return;
-  }
   if (!session?.user) {
-    showAuthDialog('login');
+    if (location.hash.replace(/^#/, '') !== '/login') location.hash = '/login';
     return;
   }
   const note = el('div', { class: 'tiny muted account-sync-note',
@@ -302,6 +157,53 @@ function showAccountDialog() {
   });
 }
 
+/** Read-only account state used by the dedicated login/register page. */
+export function getAccountContext() {
+  return {
+    available: accountAvailable,
+    backendError,
+    session: session?.token ? { token: session.token, user: { ...session.user } } : null,
+  };
+}
+
+/**
+ * Register/login through the self-owned backend, persist the session and pull
+ * or seed the account's synced client preferences. The caller reloads after
+ * success so game state and the isolated account database are initialised.
+ */
+export async function authenticate(mode, email, password) {
+  suspendAutoSync = true;
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+  stashGuestState();
+  let result;
+  try {
+    result = mode === 'register'
+      ? await api.register(email, password)
+      : await api.login(email, password);
+  } catch (err) {
+    suspendAutoSync = false;
+    throw err;
+  }
+  session = { token: result.token, user: result.user };
+  writeSession(session);
+  if (mode === 'register') {
+    await flushAccountState();
+  } else {
+    try {
+      const remote = await api.getAccountState();
+      const remoteState = remote?.state || {};
+      if (Object.keys(remoteState).length) applyClientState(remoteState);
+      else await flushAccountState();
+    } catch (syncError) {
+      console.warn('账号设置同步将在稍后重试：', syncError);
+    }
+  }
+  return { token: session.token, user: { ...session.user } };
+}
+
 export async function initAccountUI() {
   session = readSession();
   const chip = document.getElementById('account-chip');
@@ -310,9 +212,10 @@ export async function initAccountUI() {
     session = readSession();
     renderAccountChip();
     const message = event?.detail?.message || '登录已过期，请重新登录';
-    if (!authDialogOpen) {
+    const path = location.hash.replace(/^#/, '').split('?')[0] || '/';
+    if (path !== '/login' && path !== '/register') {
       toast(message, 'err');
-      showAccountDialog();
+      location.hash = '/login';
     }
   });
   globalThis.window?.addEventListener('wordbook:game-changed', scheduleAccountSync);

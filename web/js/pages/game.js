@@ -1,7 +1,7 @@
 import { el, mount, toast, progressBar } from "../ui.js";
-import { game } from "../core/game.js?v=20261228-1";
-import { onUnmount } from "../lifecycle.js?v=20261228-1";
-import { RoomView } from "../game/room-view.js?v=20261228-1";
+import { game } from "../core/game.js?v=20261228-2";
+import { onUnmount } from "../lifecycle.js?v=20261228-2";
+import { RoomView } from "../game/room-view.js?v=20261228-2";
 
 const PET_ACTION_TEXT = {
   idle: "小熊猫在房间里自由活动。",

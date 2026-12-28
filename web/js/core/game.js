@@ -1,14 +1,14 @@
 // Lightweight pet-game economy and listening progress.
 // Kept separate from word-book storage so existing learning data stays intact.
 
-import { GAME_SCHEMA_VERSION, normalizeWorld, strictDefaultWorld } from "../game/schema.js?v=20261228-1";
+import { GAME_SCHEMA_VERSION, normalizeWorld, strictDefaultWorld } from "../game/schema.js?v=20261228-2";
 import {
   GAME_STORAGE_KEY,
   LEGACY_GAME_STORAGE_KEY,
   readPersistedGame,
   writePersistedGame,
-} from "../game/persistence.js?v=20261228-1";
-import { advancePetNeeds, applyWorldAction, worldPetView } from "../game/reducer.js?v=20261228-1";
+} from "../game/persistence.js?v=20261228-2";
+import { advancePetNeeds, applyWorldAction, worldPetView } from "../game/reducer.js?v=20261228-2";
 
 export { GAME_STORAGE_KEY, LEGACY_GAME_STORAGE_KEY };
 

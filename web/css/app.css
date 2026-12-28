@@ -604,16 +604,6 @@ tbody tr:hover td { background: #f8f7f3; }
 .modal-head h3 { flex: 1; margin: 0; }
 .modal-body { padding: 18px 20px; overflow: auto; }
 .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 13px 20px; border-top: 1px solid var(--line); }
-.auth-form { display: flex; flex-direction: column; gap: 14px; }
-.auth-intro { margin: 0; }
-.auth-field { display: flex; flex-direction: column; gap: 6px; }
-.auth-field[hidden] { display: none; }
-.auth-label { color: var(--text-soft); font-size: 13px; font-weight: 600; }
-.auth-error { min-height: 22px; color: var(--danger); font-size: 13px; line-height: 1.5; }
-.auth-submit { width: 100%; min-height: 44px; }
-.auth-switch { align-self: center; padding: 4px 6px; border: 0; background: none; color: var(--primary-hover); font-size: 13px; }
-.auth-switch:hover { text-decoration: underline; }
-.auth-note p { margin: 0 0 10px; line-height: 1.7; }
 .account-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 14px; }
 .account-avatar {
   width: 46px;
