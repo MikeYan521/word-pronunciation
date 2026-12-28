@@ -95,3 +95,50 @@ Pages 只托管静态文件，**没有服务端**。因此：
 * 上传的 PDF、解析结果、学习进度**只存在你自己的浏览器**，不会上传到 GitHub 或任何服务器
 * 换设备 / 换浏览器 / 清缓存后是空的：重新导入词表 JSON 即可
 * 教材词表属于第三方版权内容，建议仓库设为 **Private**
+
+## 七、邮箱账号与跨设备同步
+
+账号功能由项目自带的 Python 服务提供，不依赖第三方登录：
+
+* `POST /api/auth/register`：邮箱 + 密码注册并登录
+* `POST /api/auth/login`：邮箱 + 密码登录
+* `GET /api/auth/me`、`POST /api/auth/logout`：查询会话与退出
+* `GET/POST /api/account/state`：同步宠物与循环播放等浏览器状态
+
+每个账号的单词书和学习记录存放在 `data/users/<用户ID>.sqlite3`，账号表存放在
+`data/accounts.sqlite3`。密码使用 PBKDF2-HMAC-SHA256 + 随机盐，不能还原为明文。
+
+### 方式 A：由同一个 Python 服务提供网页和账号（最简单）
+
+```powershell
+.\run.ps1
+```
+
+打开 `http://127.0.0.1:8000`，点击顶栏 **登录 / 注册** 即可。这个模式在自己的电脑上
+工作，但其他设备不能访问 `127.0.0.1`。
+
+### 方式 B：GitHub Pages 前端 + 公网 HTTPS 账号后端
+
+1. 把同一个 Python 服务部署到支持常驻进程和持久磁盘的平台，并绑定 HTTPS 域名；
+2. 公网部署建议设置环境变量：
+
+```text
+VOCAB_HOST=0.0.0.0
+VOCAB_REQUIRE_ACCOUNT=1
+VOCAB_ADOPT_GUEST_DATA=0
+VOCAB_CORS_ALLOW_ORIGIN=https://<用户名>.github.io
+```
+
+3. 修改 `web/config.js`：
+
+```js
+window.VOCAB_APP_CONFIG = { apiBase: "https://你的账号后端域名" };
+```
+
+4. 重新提交到 GitHub Pages。浏览器会改用该 HTTPS 地址的账号与词库 API；手机上登录同一
+   邮箱账号后即可读取同一份单词书、收藏、掌握记录和宠物进度。
+
+> 重要：GitHub Pages 本身只托管静态文件，不能保存账号或运行 SQLite。只上传到 GitHub
+> Pages、且 `apiBase` 仍为空时，页面会显示“本地模式”，账号按钮会说明尚未连接账号服务。
+> 公开后端必须有持久化磁盘，否则重启服务后账号和同步数据会丢失。设置
+> `VOCAB_REQUIRE_ACCOUNT=1` 后，游客数据库不会对匿名访问者开放。

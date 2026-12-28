@@ -1,18 +1,29 @@
 // 本地 Python 后端实现（python run.py 启动时使用）。
 // api.js 探测到 /api/health 可用时会自动选用本实现。
 
+import {
+  apiUrl, getAuthToken, clearSession,
+} from './runtime.js?v=20261228-1';
+
 async function request(method, url, body, options = {}) {
   const init = { method, headers: {} };
+  const token = options.auth === false ? null : getAuthToken();
+  if (token) init.headers.Authorization = `Bearer ${token}`;
   if (body instanceof FormData) {
     init.body = body;
   } else if (body !== undefined) {
     init.headers['Content-Type'] = 'application/json';
-    init.body = JSON.stringify(body);
+    // Escape non-ASCII characters so Content-Length is identical in bytes and
+    // UTF-16 code units even behind lightweight test proxies.
+    init.body = JSON.stringify(body).replace(
+      /[^\x00-\x7F]/g,
+      (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+    );
   }
   if (options.raw) {
     init.headers = { ...init.headers, ...(options.headers || {}) };
   }
-  const response = await fetch(url, init);
+  const response = await fetch(apiUrl(url), init);
   const text = await response.text();
   let data = null;
   if (text) {
@@ -23,6 +34,12 @@ async function request(method, url, body, options = {}) {
     const err = new Error(message);
     err.status = response.status;
     err.data = data;
+    if (response.status === 401 && options.auth !== false) {
+      if (token) clearSession();
+      globalThis.window?.dispatchEvent?.(new CustomEvent('vocab-auth-required', {
+        detail: { message },
+      }));
+    }
     throw err;
   }
   return data;
@@ -30,6 +47,16 @@ async function request(method, url, body, options = {}) {
 
 export const serverApi = {
   health: () => request('GET', '/api/health'),
+  register: (email, password) => request('POST', '/api/auth/register', {
+    email, password,
+  }, { auth: false }),
+  login: (email, password) => request('POST', '/api/auth/login', {
+    email, password,
+  }, { auth: false }),
+  currentUser: () => request('GET', '/api/auth/me'),
+  logout: () => request('POST', '/api/auth/logout', {}),
+  getAccountState: () => request('GET', '/api/account/state'),
+  saveAccountState: (state) => request('POST', '/api/account/state', { state }),
 
   listTextbooks: () => request('GET', '/api/textbooks'),
   getTextbook: (id) => request('GET', `/api/textbooks/${id}`),
@@ -69,9 +96,9 @@ export const serverApi = {
   enrich: (wordIds, force = false) => request('POST', '/api/enrich', { word_ids: wordIds, force }),
 
   audioUrl: (wordId, accent, refresh = false) =>
-    `/api/audio?word_id=${wordId}&accent=${accent}${refresh ? '&refresh=1' : ''}`,
+    apiUrl(`api/audio?word_id=${wordId}&accent=${accent}${refresh ? '&refresh=1' : ''}`),
   audioByWord: (word, accent, refresh = false) =>
-    `/api/audio?word=${encodeURIComponent(word)}&accent=${accent}${refresh ? '&refresh=1' : ''}`,
+    apiUrl(`api/audio?word=${encodeURIComponent(word)}&accent=${accent}${refresh ? '&refresh=1' : ''}`),
   probeAudio: (wordIds, accents = ['uk', 'us']) =>
     request('POST', '/api/audio/probe', { word_ids: wordIds, accents }),
   audioSources: () => request('GET', '/api/audio/sources'),

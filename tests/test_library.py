@@ -104,8 +104,15 @@ class TestPdfPipeline(TempDataTestCase):
         lemmas = {w["lemma"] for w in library.get_chapter(chapter["id"])["words"]}
         self.assertIn("photosynthesis", lemmas)
         library.remove_chapter_word(chapter["id"], added["id"])
-        lemmas = {w["lemma"] for w in library.get_chapter(chapter["id"])["words"]}
+        remaining = library.get_chapter(chapter["id"])["words"]
+        lemmas = {w["lemma"] for w in remaining}
         self.assertNotIn("photosynthesis", lemmas)
+        self.assertEqual(
+            [word["chapter_ordinal"] for word in remaining],
+            list(range(1, len(remaining) + 1)),
+        )
+        with self.assertRaises(KeyError):
+            library.get_word(added["id"])
 
     def test_manual_word_insert_between_preserves_order(self):
         textbook_id, preview = self.upload()

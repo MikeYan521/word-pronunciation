@@ -127,7 +127,17 @@ export const staticApi = {
     return store.addWordToChapter(chapter.book_id, chapterId, word, options);
   },
 
-  removeWord: (chapterId, wordId) => store.removeWordFromChapter(chapterId, wordId),
+  removeWord: async (chapterId, wordId) => {
+    const result = await store.removeWordFromChapter(chapterId, wordId);
+    if (result.deleted_word && result.word?.book_id) {
+      const delta = { word_count: -1 };
+      if (result.word.meaning_cn || result.word.uk_ipa || result.word.us_ipa) delta.learned_count = -1;
+      if (result.word.mastered) delta.mastered_count = -1;
+      if (result.word.favorite) delta.favorite_count = -1;
+      await store.adjustBookCounters(result.word.book_id, delta);
+    }
+    return result;
+  },
 
   listWords: async (bookId, params = {}) => {
     let words = await store.listBookWords(bookId);

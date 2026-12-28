@@ -6,7 +6,7 @@
 <title>词汇冒险 · 英语单词书</title>
 <!-- 用相对路径：同一份文件既能在域名根（Netlify / 本地）运行，
      也能在子目录（GitHub Pages 的 /<repo>/web/）运行 -->
-<link rel="stylesheet" href="css/app.css?v=20261215-7">
+<link rel="stylesheet" href="css/app.css?v=20261228-1">
 </head>
 <body>
 <div id="app">
@@ -23,6 +23,10 @@
       <a href="#/game/backpack" data-nav="backpack">背包</a>
     </nav>
     <div class="topbar-actions">
+      <button class="account-chip" id="account-chip" type="button" title="账号">
+        <span class="account-chip-icon" aria-hidden="true">@</span>
+        <span class="account-chip-label">检测账号…</span>
+      </button>
       <a class="top-coin" href="#/game" title="当前金币">
         <span class="coin-dot" aria-hidden="true"></span>
         <span id="top-coin-count">0</span>
@@ -57,6 +61,7 @@
     </div>
   </div>
 </div>
-<script type="module" src="js/app.js?v=20261215-7"></script>
+<script src="config.js?v=20261228-1"></script>
+<script type="module" src="js/app.js?v=20261228-1"></script>
 </body>
 </html>

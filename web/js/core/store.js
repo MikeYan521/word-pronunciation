@@ -116,7 +116,9 @@ export async function adjustBookCounters(bookId, delta) {
     if (!book) return null;
     const next = { ...book };
     for (const [key, value] of Object.entries(delta)) {
-      next[key] = (Number(next[key]) || 0) + value;
+      // Cached counters may legitimately be absent/zero on older imports;
+      // never let an incremental decrement produce a negative display value.
+      next[key] = Math.max(0, (Number(next[key]) || 0) + value);
     }
     await requestToPromise(store.put(next));
     return next;
@@ -357,11 +359,34 @@ export async function addWordToChapter(bookId, chapterId, word, { afterWordId = 
 }
 
 export async function removeWordFromChapter(chapterId, wordId) {
-  await withStore("links", "readwrite", async (store) => {
-    const rows = await requestToPromise(store.index("chapter_id").getAll(chapterId));
-    for (const row of rows) {
-      if (row.word_id === wordId) await requestToPromise(store.delete(row.id));
+  return withStores(["links", "words"], "readwrite", async (links, words) => {
+    const rows = await requestToPromise(links.index("chapter_id").getAll(chapterId));
+    const target = rows.find((row) => row.word_id === wordId);
+    if (!target) throw new Error("章节中不存在这个单词");
+    await requestToPromise(links.delete(target.id));
+    const remaining = rows
+      .filter((row) => row.word_id !== wordId)
+      .sort((a, b) => (a.ordinal || 0) - (b.ordinal || 0) || (a.id || 0) - (b.id || 0));
+    for (let index = 0; index < remaining.length; index += 1) {
+      await requestToPromise(links.put({ ...remaining[index], ordinal: index + 1 }));
     }
+
+    const otherLinks = await requestToPromise(links.index("word_id").getAll(wordId));
+    let deletedWord = false;
+    let word = null;
+    if (!otherLinks.length) {
+      word = await requestToPromise(words.get(wordId));
+      if (word) {
+        await requestToPromise(words.delete(wordId));
+        deletedWord = true;
+      }
+    }
+    return {
+      removed: wordId,
+      deleted_word: deletedWord,
+      word: word ? wordApi(word) : null,
+      chapter_id: chapterId,
+    };
   });
 }
 

@@ -1,5 +1,5 @@
-import { PET_ANCHORS, ROOM } from "./catalog.js?v=20261215-7";
-import { findPath, isWalkable, nearestWalkable } from "./room-grid.js?v=20261215-7";
+import { PET_ANCHORS, ROOM } from "./catalog.js?v=20261228-1";
+import { findPath, isWalkable, nearestWalkable } from "./room-grid.js?v=20261228-1";
 
 const MOVING_ACTIONS = new Set(["study", "read", "sleep", "eat", "play"]);
 const FIXED_ACTIONS = new Set(["study", "read", "sleep", "eat", "play", "happy"]);

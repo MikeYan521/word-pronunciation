@@ -3,7 +3,7 @@ import {
   FURNITURE_CATALOG,
   ROOM,
   makeDefaultObject,
-} from "./catalog.js?v=20261215-7";
+} from "./catalog.js?v=20261228-1";
 
 export const GAME_SCHEMA_VERSION = 2;
 export const WORLD_VERSION = 1;

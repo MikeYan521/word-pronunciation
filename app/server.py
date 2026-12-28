@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
 
-from . import config, db, dictionary, enrichment, ipa, library, pdf_parser
+from . import accounts, config, db, dictionary, enrichment, ipa, library, pdf_parser
 from .audio import service as audio_service
 
 
@@ -30,6 +30,14 @@ def json_response(handler: BaseHTTPRequestHandler, payload: Any, status: int = 2
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
     handler.send_header("Cache-Control", "no-store")
+    handler.send_header("Access-Control-Allow-Origin", config.CORS_ALLOW_ORIGIN)
+    handler.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Filename")
+    handler.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+    # This compact stdlib server does not need keep-alive; closing JSON API
+    # connections also prevents a malformed/unread request body from poisoning
+    # the next request on the same socket.
+    handler.send_header("Connection", "close")
+    handler.close_connection = True
     handler.end_headers()
     handler.wfile.write(body)
 
@@ -80,7 +88,94 @@ def api_health(handler, **_) -> None:
         ],
         "tts_fallback": audio_service.tts_voices(),
         "data_dir": str(config.DATA_DIR),
+        "accounts": {
+            "enabled": True,
+            "required": config.REQUIRE_ACCOUNT,
+            "adopt_guest_data": config.ADOPT_GUEST_DATA,
+        },
     })
+
+
+# --------------------------------------------------------------------------
+# API: self-owned email/password accounts
+# --------------------------------------------------------------------------
+
+def _bearer_token(handler) -> str | None:
+    value = (handler.headers.get("Authorization") or "").strip()
+    if not value.lower().startswith("bearer "):
+        return None
+    return value[7:].strip() or None
+
+
+def _require_user(handler) -> tuple[dict[str, Any] | None, str | None]:
+    token = _bearer_token(handler)
+    user = accounts.authenticate(token)
+    if user is None:
+        error(handler, "请先登录" if not token else "登录已过期，请重新登录", 401)
+        return None, token
+    return user, token
+
+
+@route("POST", r"/api/auth/register")
+def api_auth_register(handler, **_) -> None:
+    body = handler.read_json()
+    try:
+        result = accounts.register(body.get("email"), body.get("password"))
+    except accounts.AccountError as exc:
+        status = 409 if "已经注册" in str(exc) else 400
+        error(handler, str(exc), status)
+        return
+    json_response(handler, result, 201)
+
+
+@route("POST", r"/api/auth/login")
+def api_auth_login(handler, **_) -> None:
+    body = handler.read_json()
+    try:
+        result = accounts.login(body.get("email"), body.get("password"))
+    except accounts.AccountError as exc:
+        status = 401 if "邮箱或密码错误" in str(exc) else 400
+        error(handler, str(exc), status)
+        return
+    json_response(handler, result)
+
+
+@route("GET", r"/api/auth/me")
+def api_auth_me(handler, **_) -> None:
+    user, _token = _require_user(handler)
+    if user is None:
+        return
+    json_response(handler, {"user": user})
+
+
+@route("POST", r"/api/auth/logout")
+def api_auth_logout(handler, **_) -> None:
+    handler.read_json()  # consume the optional JSON body before keep-alive reuse
+    token = _bearer_token(handler)
+    accounts.logout(token)
+    json_response(handler, {"ok": True})
+
+
+@route("GET", r"/api/account/state")
+def api_account_state_get(handler, **_) -> None:
+    user, _token = _require_user(handler)
+    if user is None:
+        return
+    json_response(handler, {"state": accounts.get_state(user["id"])})
+
+
+@route("POST", r"/api/account/state")
+def api_account_state_save(handler, **_) -> None:
+    user, _token = _require_user(handler)
+    if user is None:
+        return
+    body = handler.read_json()
+    try:
+        saved = accounts.save_state(user["id"], body.get("state"))
+    except accounts.AccountError as exc:
+        error(handler, str(exc), 400)
+        return
+    json_response(handler, {"state": saved, "saved": True})
 
 
 # --------------------------------------------------------------------------
@@ -295,7 +390,11 @@ def api_chapter_add_word(handler, chapter_id: str) -> None:
 
 @route("DELETE", r"/api/chapters/(?P<chapter_id>\d+)/words/(?P<word_id>\d+)")
 def api_chapter_remove_word(handler, chapter_id: str, word_id: str) -> None:
-    library.remove_chapter_word(int(chapter_id), int(word_id))
+    try:
+        library.remove_chapter_word(int(chapter_id), int(word_id))
+    except KeyError:
+        error(handler, "章节中不存在这个单词", 404)
+        return
     json_response(handler, {"removed": int(word_id)})
 
 
@@ -570,7 +669,27 @@ class Handler(BaseHTTPRequestHandler):
                 error(self, f"未知接口 {method} {path}", 404)
                 return
             try:
-                func(self, **params)
+                # Registration/login/health are public. Account state routes
+                # authenticate themselves; every vocabulary endpoint is routed
+                # to the logged-in user's own SQLite database.
+                public = path == "/api/health" or path in {
+                    "/api/auth/register", "/api/auth/login", "/api/auth/me", "/api/auth/logout",
+                }
+                if public or path == "/api/account/state":
+                    func(self, **params)
+                else:
+                    token = _bearer_token(self)
+                    user = accounts.authenticate(token)
+                    if token and user is None:
+                        error(self, "登录已过期，请重新登录", 401)
+                    elif user is not None:
+                        accounts.ensure_user_database(user["id"])
+                        with db.database(accounts.user_db_path(user["id"])):
+                            func(self, **params)
+                    elif config.REQUIRE_ACCOUNT:
+                        error(self, "请先登录后再使用", 401)
+                    else:
+                        func(self, **params)
             except BrokenPipeError:
                 pass
             except Exception as exc:  # pragma: no cover - defensive
@@ -615,10 +734,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self) -> None:   # noqa: N802
         self._dispatch("DELETE")
 
+    def do_OPTIONS(self) -> None:  # noqa: N802
+        if not self.path_only.startswith("/api/"):
+            error(self, "不支持的请求", 405)
+            return
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self.send_header("Access-Control-Allow-Origin", config.CORS_ALLOW_ORIGIN)
+        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Filename")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+        self.send_header("Access-Control-Max-Age", "600")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
 
 def run(host: str | None = None, port: int | None = None) -> None:
     config.ensure_dirs()
     db.init_db()
+    accounts.init_db()
     host = host or config.HOST
     port = port or config.PORT
     server = ThreadingHTTPServer((host, port), Handler)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager
 from typing import Any, Iterable, Iterator
@@ -115,9 +116,29 @@ def now() -> str:
     return time.strftime("%Y-%m-%d %H:%M:%S")
 
 
-def connect() -> sqlite3.Connection:
-    config.ensure_dirs()
-    conn = sqlite3.connect(config.DB_PATH, timeout=30, check_same_thread=False)
+_database_override = threading.local()
+
+
+def current_db_path():
+    """Return the database selected for the current request thread."""
+    return getattr(_database_override, "path", None) or config.DB_PATH
+
+
+@contextmanager
+def database(path) -> Iterator[None]:
+    """Route all ``db.session()`` calls in this thread to one user's DB."""
+    previous = getattr(_database_override, "path", None)
+    _database_override.path = path
+    try:
+        yield
+    finally:
+        _database_override.path = previous
+
+
+def connect(db_path=None) -> sqlite3.Connection:
+    path = db_path or current_db_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=30, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     # PRAGMA settings are per connection: without this, ON DELETE CASCADE on
     # chapters/words silently does nothing on later connections.
@@ -127,8 +148,8 @@ def connect() -> sqlite3.Connection:
 
 
 @contextmanager
-def session() -> Iterator[sqlite3.Connection]:
-    conn = connect()
+def session(db_path=None) -> Iterator[sqlite3.Connection]:
+    conn = connect(db_path)
     try:
         yield conn
         conn.commit()
@@ -139,8 +160,8 @@ def session() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
-def init_db() -> None:
-    with session() as conn:
+def init_db(db_path=None) -> None:
+    with session(db_path) as conn:
         conn.executescript(SCHEMA)
         _apply_migrations(conn)
         _purge_orphans(conn)

@@ -5,7 +5,7 @@
 
 > 界面语言为中文，单词、音标等学习内容保留英文原文。
 
-![pages](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-91%20passed-brightgreen)
+![pages](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-100%20passed-brightgreen)
 
 ---
 
@@ -155,6 +155,7 @@ app/audio/providers/freedict.py   # Free Dictionary API（dictionaryapi.dev，MI
 ## 5. 学习进度与统计
 
 * 每个词条可标记**收藏**与**已掌握**，词表支持搜索、按字母/原书顺序排序、筛选未掌握与收藏；
+* 每个词条右侧有**删除**按钮，确认后从当前章节移除；若该词不再属于任何章节，会一并清理词条记录并重排剩余序号；
 * 学习统计页展示：词条总数、已获取释义/音标数量、已掌握与收藏数量、已缓存的英美发音数量、
   各单词书的掌握进度，以及待掌握词条清单。
 
@@ -179,6 +180,19 @@ app/audio/providers/freedict.py   # Free Dictionary API（dictionaryapi.dev，MI
 实现：`web/js/core/loop.js`（纯逻辑控制器，可单测）+ `web/js/audio.js` 的
 `playAndWait()`（把 `ended` 变成 Promise）。任何时刻只有一条播放链（递增 runId 作废旧链）。
 
+## 5.2 邮箱账号与跨设备同步
+
+* 顶栏右侧提供应用自有的**邮箱 + 密码注册、登录、退出**入口；
+* 密码使用 PBKDF2-HMAC-SHA256 加随机盐保存，服务器不保存明文；会话令牌只保存 SHA-256 摘要，可退出撤销；
+* 每个账号有独立的学习数据库（`data/users/<用户ID>.sqlite3`），单词书、收藏、掌握和学习记录互不混用；
+* 宠物的金币/房间/互动状态与循环播放设置自动同步到账号；
+* 本地个人版第一次注册时默认继承原游客词库，可设 `VOCAB_ADOPT_GUEST_DATA=0` 关闭；
+* 公开部署时设置 `VOCAB_REQUIRE_ACCOUNT=1`，匿名访客不能读写游客数据库。
+
+账号 API 由 `app/server.py` 和 `app/accounts.py` 提供。GitHub Pages 只能托管前端；
+要在 Pages 上跨设备使用账号，需把 Python 服务部署到可公网访问的 HTTPS 地址，并在
+`web/config.js` 中设置 `apiBase`。完整说明见 `DEPLOY.md`。
+
 ## 6. 跟读（预留）
 
 单词详情页已支持**录音 / 回放 / 与标准音对比播放**（`MediaRecorder`）。发音评估接口预留为
@@ -191,6 +205,7 @@ app/audio/providers/freedict.py   # Free Dictionary API（dictionaryapi.dev，MI
 ```
 app/
   server.py        HTTP 服务（标准库 http.server）+ JSON API + 静态前端
+  accounts.py      自有邮箱账号、密码哈希、会话令牌、同步状态、用户数据库隔离
   db.py            SQLite 架构与迁移（升级不丢数据）
   library.py       单词书/章节/词条 CRUD、解析流水线、后台解析进度
   pdf_parser.py    PDF 文本层提取；扫描页并行渲染 + OCR；印刷页码识别
@@ -204,7 +219,7 @@ app/
   enrichment.py    批量补齐音标/释义（并发 + 缓存）
   audio/           发音提供者链 + 校验 + 缓存
 web/               无构建步骤的前端（hash 路由 + 响应式）
-tests/             91 个单元/集成测试
+tests/             100 个单元/集成测试
 tools/             命令行工具（见下）
 data/              运行数据：app.sqlite3、pdfs/、parsed/、audio/、ipa/
 ```
@@ -212,7 +227,7 @@ data/              运行数据：app.sqlite3、pdfs/、parsed/、audio/、ipa/
 ## 8. 命令行工具
 
 ```powershell
-python -m unittest discover -s tests -t .     # 运行全部测试（91 个）
+python -m unittest discover -s tests -t .     # 运行全部测试（100 个）
 python tools/make_sample_pdf.py               # 生成示例单词书 PDF
 python tools/parse_local_pdf.py book.pdf --ocr            # 解析并打印章节/词条摘要
 python tools/parse_local_pdf.py --textbook-id 5 --ocr     # 就地重新解析已有单词书
@@ -224,7 +239,8 @@ python tools/smoke_test.py                                # 端到端冒烟测�
 
 ## 9. 存储与隐私
 
-* 上传的 PDF、解析缓存、词库、音频缓存、学习记录全部保存在本机 `data/`（SQLite + 文件）。
+* 静态/游客模式：上传的 PDF、解析缓存、词库、音频缓存、学习记录保存在当前浏览器或本机 `data/`。
+* 登录模式：学习数据和同步设置保存在所选账号后端；每个账号使用独立数据库，其他账号无法读取。
 * 只有**单个单词**会发送给在线词典接口（用于释义/音标兜底与发音），**整本 PDF 不会外发**。
 * 无任何硬编码密钥；如需更换为需要密钥的服务，请通过服务端环境变量注入。
 

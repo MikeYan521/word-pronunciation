@@ -5,19 +5,28 @@
 //
 // 两种实现的对外方法完全一致，页面代码无需感知差异。
 
+import { apiUrl, audioApiUrl, getApiBase } from "./runtime.js?v=20261228-1";
+
 let implPromise = null;
 let implMode = null;
 
 async function detectImplementation() {
   try {
     // 相对路径：在子目录部署时（GitHub Pages）会 404，从而正确进入静态模式
-    const res = await fetch("api/health", { cache: "no-store" });
+    const configured = Boolean(getApiBase());
+    const res = await fetch(configured ? apiUrl("api/health") : "api/health", { cache: "no-store" });
     if (res.ok) {
       const mod = await import("./api.server.js");
       implMode = "server";
       return mod.serverApi;
     }
-  } catch { /* 静态模式：没有 /api/health */ }
+    if (configured) throw new Error(`账号服务返回 HTTP ${res.status}`);
+  } catch (err) {
+    if (getApiBase()) {
+      throw new Error(`无法连接账号服务：${err && err.message ? err.message : err}`);
+    }
+    /* 静态模式：没有 /api/health */
+  }
   try {
     const mod = await import("./api.static.js");
     implMode = "static";
@@ -48,7 +57,7 @@ export function backendMode() {
 export function audioUrlFor(word, accent, refresh = false) {
   const lemma = word && typeof word === "object" ? (word.lemma || word.display || "") : String(word || "");
   const suffix = refresh ? "&refresh=1" : "";
-  return `api/audio?word=${encodeURIComponent(lemma)}&accent=${accent}${suffix}`;
+  return audioApiUrl(`word=${encodeURIComponent(lemma)}&accent=${accent}${suffix}`);
 }
 
 export const api = new Proxy({}, {

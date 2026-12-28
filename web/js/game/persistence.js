@@ -26,6 +26,7 @@ export function readPersistedGame(storage = globalThis.localStorage) {
 export function writePersistedGame(storage, state) {
   try {
     storage?.setItem(GAME_STORAGE_KEY, JSON.stringify(state));
+    globalThis.window?.dispatchEvent?.(new CustomEvent("wordbook:game-changed"));
     return true;
   } catch (_) {
     return false;

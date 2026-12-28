@@ -54,15 +54,27 @@ export function modal({ title, body, actions = [] }) {
   clear(foot);
   const close = () => host.classList.add('hidden');
   for (const action of actions) {
-    foot.append(el('button', {
+    const button = el('button', {
       class: `btn ${action.kind || ''}`,
       text: action.label,
-      onclick: () => { if (!action.onClick || action.onClick() !== false) close(); },
-    }));
+    });
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        const result = action.onClick ? await action.onClick() : undefined;
+        if (result !== false) close();
+      } catch (err) {
+        toast(err && err.message ? err.message : String(err), 'err');
+      } finally {
+        if (button.isConnected) button.disabled = false;
+      }
+    });
+    foot.append(button);
   }
   foot.append(el('button', { class: 'btn', text: '关闭', onclick: close }));
   host.classList.remove('hidden');
-  host.querySelectorAll('[data-close]').forEach((node) => node.addEventListener('click', close));
+  host.querySelectorAll('[data-close]').forEach((node) => { node.onclick = close; });
   return { close };
 }
 

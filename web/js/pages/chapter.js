@@ -1,15 +1,15 @@
 // Chapter vocabulary page: IPA, dual pronunciation, progress, filtering.
 
-import { api } from '../api.js?v=20261215-3';
-import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { navigate } from '../app.js?v=20261215-3';
+import { api } from '../api.js?v=20261228-1';
+import { el, mount, toast, loadingCard, modal, confirmDialog } from '../ui.js';
+import { navigate } from '../app.js?v=20261228-1';
 import { soundButtons, probeWords, playWordAudio,
          playAndWait, pauseAudio, resumeAudio, stopAudio, resolveAudioUrl,
-         immediateAudioUrl } from '../audio.js?v=20261215-3';
+         immediateAudioUrl } from '../audio.js?v=20261228-1';
 import { LoopController, REPEAT_OPTIONS, INTERVAL_OPTIONS, ACCENT_OPTIONS, ORDER_OPTIONS,
-         LOOP_DEFAULTS } from '../core/loop.js?v=20261215-3';
-import { onUnmount } from '../lifecycle.js?v=20261215-3';
-import { game } from '../core/game.js?v=20261215-3';
+         LOOP_DEFAULTS } from '../core/loop.js?v=20261228-1';
+import { onUnmount } from '../lifecycle.js?v=20261228-1';
+import { game } from '../core/game.js?v=20261228-1';
 
 const state = {
   words: [],
@@ -221,10 +221,44 @@ export async function render(root, chapterId) {
       });
     });
 
+    const remove = el('button', {
+      class: 'btn ghost small word-delete-btn',
+      type: 'button',
+      title: `从本章删除 ${word.display || word.lemma}`,
+      text: '删除',
+      onclick: (event) => {
+        event.stopPropagation();
+        const label = word.display || word.lemma;
+        confirmDialog(
+          '删除单词',
+          `确定从本章删除“${label}”吗？如果这个词没有出现在其他章节，它的收藏、掌握状态和词条记录也会一并删除。`,
+          async () => {
+            remove.disabled = true;
+            try {
+              if (loop && loop.status !== 'idle') loop.stop();
+              else stopAudio();
+              await api.removeWord(chapter.id, word.id);
+              state.words = state.words.filter((item) => item.id !== word.id);
+              rowById.delete(word.id);
+              state.enrichDone = state.words.filter((w) => w.uk_ipa || w.us_ipa || w.meaning_cn).length;
+              state.probeDone = state.words.filter((w) => w.has_uk_audio || w.has_us_audio).length;
+              draw();
+              toast(`已删除 ${label}`, 'ok');
+            } catch (err) {
+              remove.disabled = false;
+              toast(`删除失败：${err.message}`, 'err');
+              return false;
+            }
+          },
+        );
+      },
+    });
+
     const actions = el('div', { class: 'word-actions' }, [
       sounds,
       star,
       mastered,
+      remove,
       el('button', {
         class: 'icon-btn', title: '详情', text: '›',
         onclick: () => navigate(`/word/${word.id}`),
@@ -499,6 +533,7 @@ export async function render(root, chapterId) {
         enabled: loopModeEnabled,
         repeat: settings.repeat === Infinity ? 'Infinity' : settings.repeat,
       }));
+      window.dispatchEvent(new CustomEvent('wordbook:loop-settings-changed'));
     } catch (_) { /* 隐私模式下可能写不了，忽略 */ }
   }
 

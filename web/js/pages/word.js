@@ -1,7 +1,7 @@
-import { api } from '../api.js?v=20261215-3';
+import { api } from '../api.js?v=20261228-1';
 import { el, mount, toast, loadingCard, modal } from '../ui.js';
-import { soundButtons, soundButton, playUrl, playWordAudio, ttsSupport, speak } from '../audio.js?v=20261215-3';
-import { audioUrlFor } from '../api.js?v=20261215-3';
+import { soundButtons, soundButton, playUrl, playWordAudio, ttsSupport, speak } from '../audio.js?v=20261228-1';
+import { audioUrlFor } from '../api.js?v=20261228-1';
 
 export async function render(root, wordId) {
   mount(root, loadingCard('正在读取词条…'));

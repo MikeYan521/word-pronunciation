@@ -25,6 +25,24 @@ WEB_DIR = PROJECT_ROOT / "web"
 HOST = os.environ.get("VOCAB_HOST", "127.0.0.1")
 PORT = int(os.environ.get("VOCAB_PORT", "8000"))
 
+# --- Accounts ------------------------------------------------------------
+# Accounts live in a small central database; each user's learning data uses a
+# separate SQLite file under data/users/.  When this service is exposed to the
+# public, set VOCAB_REQUIRE_ACCOUNT=1 so anonymous visitors cannot read or
+# write the local guest database.
+REQUIRE_ACCOUNT = os.environ.get("VOCAB_REQUIRE_ACCOUNT", "0").strip().lower() in {
+    "1", "true", "yes", "on",
+}
+# On a personal/local install, the first registered account inherits the
+# existing guest books instead of starting empty. Disable this on a public
+# multi-user deployment.
+ADOPT_GUEST_DATA = os.environ.get("VOCAB_ADOPT_GUEST_DATA", "1").strip().lower() in {
+    "1", "true", "yes", "on",
+}
+ACCOUNT_SESSION_DAYS = int(os.environ.get("VOCAB_ACCOUNT_SESSION_DAYS", "30"))
+ACCOUNT_PBKDF2_ITERATIONS = int(os.environ.get("VOCAB_PBKDF2_ITERATIONS", "310000"))
+CORS_ALLOW_ORIGIN = os.environ.get("VOCAB_CORS_ALLOW_ORIGIN", "*")
+
 # --- PDF parsing ---------------------------------------------------------
 # A page with fewer than this many characters is treated as "no text layer".
 SCANNED_PAGE_CHAR_THRESHOLD = 25

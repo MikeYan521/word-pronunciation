@@ -1,15 +1,16 @@
 // Bootstrap: health chip + hash router.
 
-import { api } from './api.js?v=20261215-7';
-import * as home from './pages/home.js?v=20261215-7';
-import * as book from './pages/book.js?v=20261215-7';
-import * as parsePage from './pages/parse.js?v=20261215-7';
-import * as chapter from './pages/chapter.js?v=20261215-7';
-import * as word from './pages/word.js?v=20261215-7';
-import * as stats from './pages/stats.js?v=20261215-7';
-import * as gamePage from './pages/game.js?v=20261215-7';
-import { runUnmount } from './lifecycle.js?v=20261215-7';
-import { initGameTracking } from './core/game.js?v=20261215-7';
+import { api } from './api.js?v=20261228-1';
+import * as home from './pages/home.js?v=20261228-1';
+import * as book from './pages/book.js?v=20261228-1';
+import * as parsePage from './pages/parse.js?v=20261228-1';
+import * as chapter from './pages/chapter.js?v=20261228-1';
+import * as word from './pages/word.js?v=20261228-1';
+import * as stats from './pages/stats.js?v=20261228-1';
+import * as gamePage from './pages/game.js?v=20261228-1';
+import { runUnmount } from './lifecycle.js?v=20261228-1';
+import { initGameTracking } from './core/game.js?v=20261228-1';
+import { initAccountUI } from './account.js?v=20261228-1';
 
 const view = document.getElementById('view');
 
@@ -87,8 +88,10 @@ async function health() {
 
 window.addEventListener('hashchange', handleRoute);
 initGameTracking();
-window.addEventListener('DOMContentLoaded', () => {
+async function boot() {
+  await initAccountUI();
   health();
   handleRoute();
-});
-handleRoute();
+}
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', boot);
+else boot();

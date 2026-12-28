@@ -716,9 +716,29 @@ def add_word(
 
 def remove_chapter_word(chapter_id: int, word_id: int) -> None:
     with db.session() as conn:
-        conn.execute(
+        removed = conn.execute(
             "DELETE FROM chapter_words WHERE chapter_id = ? AND word_id = ?", (chapter_id, word_id)
         )
+        if removed.rowcount == 0:
+            raise KeyError("chapter word not found")
+        remaining = conn.execute(
+            "SELECT word_id FROM chapter_words WHERE chapter_id = ? "
+            "ORDER BY ordinal, rowid",
+            (chapter_id,),
+        ).fetchall()
+        for ordinal, row in enumerate(remaining, start=1):
+            conn.execute(
+                "UPDATE chapter_words SET ordinal = ? WHERE chapter_id = ? AND word_id = ?",
+                (ordinal, chapter_id, row["word_id"]),
+            )
+        # A manual delete removes the word from this chapter. If this was its
+        # last occurrence, the word row is removed as well (including stale
+        # favorite/mastered flags) so it cannot linger as an invisible orphan.
+        still_used = conn.execute(
+            "SELECT 1 FROM chapter_words WHERE word_id = ? LIMIT 1", (word_id,)
+        ).fetchone()
+        if still_used is None:
+            conn.execute("DELETE FROM words WHERE id = ?", (word_id,))
 
 
 def mark_audio(word_id: int, accent: str, cached) -> None:

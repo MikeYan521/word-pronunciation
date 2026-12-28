@@ -1,11 +1,11 @@
-import { FURNITURE_CATALOG, ROOM } from "./catalog.js?v=20261215-7";
-import { PetBrain } from "./pet-brain.js?v=20261215-7";
+import { FURNITURE_CATALOG, ROOM } from "./catalog.js?v=20261228-1";
+import { PetBrain } from "./pet-brain.js?v=20261228-1";
 import {
   canPlaceObject,
   clamp,
   snapGrid,
-} from "./room-grid.js?v=20261215-7";
-import { PetSpritePlayer } from "./sprite-player.js?v=20261215-7";
+} from "./room-grid.js?v=20261228-1";
+import { PetSpritePlayer } from "./sprite-player.js?v=20261228-1";
 
 const ASSET_BASE = new URL("../../assets/", import.meta.url);
 const VERSION = "20261215-7";
