@@ -1,13 +1,14 @@
 // Bootstrap: health chip + hash router.
 
 import { api } from './api.js?v=20261228-2';
-import * as home from './pages/home.js?v=20261228-2';
-import * as book from './pages/book.js?v=20261228-2';
+import * as home from './pages/home.js?v=20261230-1';
+import * as book from './pages/book.js?v=20261230-1';
 import * as parsePage from './pages/parse.js?v=20261228-2';
 import * as chapter from './pages/chapter.js?v=20261228-2';
 import * as word from './pages/word.js?v=20261228-2';
 import * as stats from './pages/stats.js?v=20261228-2';
 import * as accountPage from './pages/account-page.js?v=20261228-2';
+import * as createBookPage from './pages/create-book.js?v=20261230-1';
 import { runUnmount } from './lifecycle.js?v=20261228-2';
 import { initGameTracking } from './core/game.js?v=20261228-2';
 import { initAccountUI } from './account.js?v=20261228-2';
@@ -24,6 +25,7 @@ const routes = [
   [/^\/stats\/?$/, (q) => stats.render(view, q)],
   [/^\/login\/?$/, () => accountPage.render(view, 'login')],
   [/^\/register\/?$/, () => accountPage.render(view, 'register')],
+  [/^\/create-wordbook\/?$/, () => createBookPage.render(view)],
 ];
 
 export function navigate(path) {

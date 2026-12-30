@@ -67,9 +67,14 @@ export async function render(root, textbookId) {
         el('h1', { text: book.title }),
         el('div', { class: 'sub' },
           [`${chapters.length} 章 · ${totalWords} 个单词 · 共 ${book.page_count} 页 · 已学习 ${learned} · 已掌握 ${mastered}`]),
+        book.description
+          ? el('div', { class: 'book-detail-description', text: book.description })
+          : null,
       ]),
       el('div', { class: 'row' }, [
-        el('button', { class: 'btn small', text: '解析结果/编辑章节', onclick: () => navigate(`/parse/${book.id}`) }),
+        book.is_custom
+          ? null
+          : el('button', { class: 'btn small', text: '解析结果/编辑章节', onclick: () => navigate(`/parse/${book.id}`) }),
         el('button', {
           class: 'btn small', text: '导出词表',
           title: '导出 JSON，可在手机或其它设备上导入学习',

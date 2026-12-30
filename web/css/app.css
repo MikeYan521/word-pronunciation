@@ -432,6 +432,133 @@ tbody tr:hover td { background: #f8f7f3; }
 .book-card-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; }
 .empty-panel { min-height: 160px; display: grid; place-content: center; text-align: center; }
 .empty-mark { color: var(--accent); font-size: 28px; }
+.create-wordbook-btn { white-space: nowrap; }
+.book-description {
+  margin: 0 0 8px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.book-detail-description {
+  max-width: 760px;
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Custom wordbook creation */
+.wordbook-basic-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(280px, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.wordbook-basic-card input,
+.wordbook-basic-card textarea,
+.wordbook-import-card textarea { width: 100%; }
+.wordbook-basic-card textarea { resize: vertical; }
+.wordbook-create-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.wordbook-import-card,
+.wordbook-preview-card { min-width: 0; }
+.wordbook-import-card .panel-title,
+.wordbook-preview-card .panel-title { flex-wrap: wrap; }
+.wordbook-import-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 16px;
+}
+.wordlist-paste {
+  min-height: 190px;
+  resize: vertical;
+  line-height: 1.65;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.wordbook-dropzone {
+  padding: 22px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.wordbook-dropzone:hover,
+.wordbook-dropzone:focus-visible,
+.wordbook-dropzone.over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  outline: none;
+}
+.wordbook-dropzone-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 700;
+}
+.wordbook-dropzone-title { margin-bottom: 4px; font-weight: 700; }
+.wordbook-import-progress { margin-top: 12px; }
+.wordbook-import-status { margin-top: 10px; overflow-wrap: anywhere; }
+.wordlist-manual-add { display: flex; gap: 8px; margin: 16px 0 10px; }
+.wordlist-manual-add input { flex: 1; min-width: 0; }
+.wordlist-warnings { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.notice.compact { padding: 9px 11px; font-size: 13px; line-height: 1.6; }
+.wordlist-preview {
+  max-height: 540px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.wordlist-empty {
+  min-height: 180px;
+  padding: 24px;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  text-align: center;
+}
+.wordlist-preview-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  background: var(--surface);
+}
+.wordlist-preview-row:last-child { border-bottom: 0; }
+.wordlist-order { color: var(--muted); font: 12px var(--mono); text-align: right; }
+.wordlist-preview-row input { min-width: 0; width: 100%; min-height: 38px; }
+.wordlist-remove { color: var(--danger); }
+.wordlist-remove:hover { background: var(--danger-soft); }
+.wordbook-create-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 0 4px;
+}
+.wordbook-create-btn { min-width: 170px; }
 
 /* Chapters */
 .chapter-tools { padding: 14px 16px; }
@@ -1972,6 +2099,23 @@ body:has(.buddy-home-shell) .buddy-avatar img { object-fit: contain; object-posi
   }
   .buddy-bottom-dock .buddy-quick-nav a { min-height: 58px; }
   .buddy-bottom-dock .game-start-btn { min-height: 64px; border-radius: 18px; }
+}
+
+@media (max-width: 860px) {
+  .wordbook-basic-card,
+  .wordbook-create-grid { grid-template-columns: 1fr; }
+  .wordbook-create-foot { flex-wrap: wrap; }
+  .wordbook-create-foot .spacer { display: none; }
+  .wordbook-create-foot .btn { flex: 1; min-height: 44px; }
+  .wordbook-create-btn { order: 3; flex-basis: 100%; }
+  .section-title { flex-wrap: wrap; }
+  .section-title .tag { margin-left: auto; }
+  .section-title .create-wordbook-btn { order: 3; width: 100%; min-height: 44px; }
+  .wordlist-preview { max-height: 430px; }
+  .wordbook-dropzone { padding: 20px 12px; }
+  .wordlist-manual-add input,
+  .wordlist-manual-add .btn,
+  .wordbook-dropzone-title { min-height: 44px; }
 }
 
 /* Interactive room, autonomous pet and furniture placement */

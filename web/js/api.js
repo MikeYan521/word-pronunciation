@@ -16,7 +16,7 @@ async function detectImplementation() {
     const configured = Boolean(getApiBase());
     const res = await fetch(configured ? apiUrl("api/health") : "api/health", { cache: "no-store" });
     if (res.ok) {
-      const mod = await import("./api.server.js");
+      const mod = await import("./api.server.js?v=20261230-1");
       implMode = "server";
       return mod.serverApi;
     }
@@ -28,7 +28,7 @@ async function detectImplementation() {
     /* 静态模式：没有 /api/health */
   }
   try {
-    const mod = await import("./api.static.js");
+    const mod = await import("./api.static.js?v=20261230-1");
     implMode = "static";
     return mod.staticApi;
   } catch (err) {

@@ -9,6 +9,7 @@ so the preview/confirm step and manual chapter editing are instant.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import threading
 import traceback
@@ -410,11 +411,14 @@ def get_textbook(textbook_id: int) -> dict[str, Any]:
         if book is None:
             raise KeyError("textbook not found")
         result = dict(book)
+        report = db.json_load(book["parse_report"], {})
+        result["is_custom"] = bool(isinstance(report, dict) and report.get("custom"))
         result["chapters"] = list_chapters(textbook_id, conn=conn)
     return result
 
 
-def update_textbook(textbook_id: int, title: str | None = None, status: str | None = None) -> None:
+def update_textbook(textbook_id: int, title: str | None = None, status: str | None = None,
+                    description: str | None = None) -> None:
     fields, values = [], []
     if title:
         fields.append("title = ?")
@@ -422,6 +426,9 @@ def update_textbook(textbook_id: int, title: str | None = None, status: str | No
     if status:
         fields.append("status = ?")
         values.append(status)
+    if description is not None:
+        fields.append("description = ?")
+        values.append(description)
     if not fields:
         return
     values.append(textbook_id)
@@ -923,6 +930,7 @@ def export_textbook(textbook_id: int) -> dict[str, Any]:
         "exported_at": db.now(),
         "book": {
             "title": book["title"],
+            "description": book["description"],
             "filename": book["original_filename"],
             "page_count": book["page_count"],
             "scanned": bool(book["parse_report"] and "scanned" in book["parse_report"]),
@@ -974,9 +982,10 @@ def import_textbook(payload: dict[str, Any]) -> dict[str, Any]:
     title = (book_meta.get("title") or "导入的词表").strip()
     with db.session() as conn:
         cur = conn.execute(
-            "INSERT INTO textbooks(title, original_filename, page_count, status, created_at) "
-            "VALUES(?,?,?,'parsed',?)",
-            (title, book_meta.get("filename") or "imported.json",
+            "INSERT INTO textbooks(title, description, original_filename, page_count, status, created_at) "
+            "VALUES(?,?,?,?,'parsed',?)",
+            (title, str(book_meta.get("description") or "").strip(),
+             book_meta.get("filename") or "imported.json",
              int(book_meta.get("page_count") or 0), db.now()),
         )
         textbook_id = int(cur.lastrowid)
@@ -1025,3 +1034,77 @@ def import_textbook(payload: dict[str, Any]) -> dict[str, Any]:
             )
         conn.commit()
     return {"textbook": get_textbook(textbook_id), "imported": True}
+
+
+CUSTOM_WORD_RE = re.compile(r"^[A-Za-z]+(?:['’-][A-Za-z]+)*$")
+
+
+def create_custom_wordbook(title: str, description: str, words: list[Any]) -> dict[str, Any]:
+    """Create a one-chapter, user-curated wordbook without altering spellings."""
+    clean_title = str(title or "").strip()
+    clean_description = str(description or "").strip()
+    if not clean_title:
+        raise ValueError("请输入单词本名称")
+    if len(clean_title) > 120:
+        raise ValueError("单词本名称不能超过 120 个字符")
+    if len(clean_description) > 2000:
+        raise ValueError("单词本描述不能超过 2000 个字符")
+    if not isinstance(words, list):
+        raise ValueError("单词列表格式错误")
+
+    normalized: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for value in words:
+        raw = value.get("display") if isinstance(value, dict) else value
+        display = str(raw or "").strip()
+        if not display or len(display) > 48 or not CUSTOM_WORD_RE.fullmatch(display):
+            continue
+        if len(display) == 1 and display.lower() not in {"a", "i"}:
+            continue
+        lemma = display.replace("’", "'").lower()
+        if lemma in seen:
+            continue
+        seen.add(lemma)
+        normalized.append((display, lemma))
+        if len(normalized) >= 5000:
+            break
+    if not normalized:
+        raise ValueError("至少需要一个有效的英文单词")
+
+    with db.session() as conn:
+        cur = conn.execute(
+            "INSERT INTO textbooks(title, description, original_filename, page_count, "
+            "status, parse_report, created_at) VALUES(?,?,?,?,?,?,?)",
+            (
+                clean_title,
+                clean_description,
+                "custom-wordlist",
+                1,
+                "parsed",
+                json.dumps({"custom": True, "word_count": len(normalized)}, ensure_ascii=False),
+                db.now(),
+            ),
+        )
+        textbook_id = int(cur.lastrowid)
+        cur = conn.execute(
+            "INSERT INTO chapters(textbook_id, position, title, start_page, end_page, source, "
+            "extraction_mode, confidence, evidence, alerts) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (
+                textbook_id, 0, "全部单词", 1, 1, "manual", "entries", "high",
+                json.dumps([{"type": "custom_wordbook"}], ensure_ascii=False), "[]",
+            ),
+        )
+        chapter_id = int(cur.lastrowid)
+        lexicon = ipa.lexicon()
+        for ordinal, (display, lemma) in enumerate(normalized, start=1):
+            cur = conn.execute(
+                "INSERT INTO words(textbook_id, lemma, display, in_dict, created_at) "
+                "VALUES(?,?,?,?,?)",
+                (textbook_id, lemma, display, 1 if lemma in lexicon else 0, db.now()),
+            )
+            conn.execute(
+                "INSERT INTO chapter_words(chapter_id, word_id, count, pages, forms, ordinal) "
+                "VALUES(?,?,1,'[]','{}',?)",
+                (chapter_id, int(cur.lastrowid), ordinal),
+            )
+    return {"textbook": get_textbook(textbook_id), "created": True}

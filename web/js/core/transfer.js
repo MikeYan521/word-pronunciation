@@ -40,7 +40,7 @@ export async function exportBook(bookId) {
     format: EXPORT_FORMAT,
     exported_at: new Date().toISOString().slice(0, 19).replace("T", " "),
     source: "browser",
-    book: { title: book.title, filename: book.filename || "", page_count: book.page_count || 0,
+    book: { title: book.title, description: book.description || "", filename: book.filename || "", page_count: book.page_count || 0,
             scanned: Boolean(book.scanned) },
     chapters: chapters.map((chapter) => ({
       position: chapter.position, title: chapter.title,
@@ -60,6 +60,7 @@ export async function importBook(payload) {
   const meta = payload.book || {};
   const book = await store.createBook({
     title: (meta.title || "导入的词表").trim(),
+    description: (meta.description || "").trim(),
     filename: meta.filename || "imported.json",
     page_count: Number(meta.page_count) || 0,
     scanned: Boolean(meta.scanned),

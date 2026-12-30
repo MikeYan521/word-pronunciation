@@ -22,6 +22,7 @@ PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS textbooks (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
     title             TEXT NOT NULL,
+    description       TEXT,
     original_filename TEXT,
     stored_path       TEXT,
     page_count        INTEGER DEFAULT 0,
@@ -98,6 +99,7 @@ MIGRATIONS: dict[str, dict[str, str]] = {
     },
     "textbooks": {
         "parse_report": "TEXT",
+        "description": "TEXT",
     },
     "chapters": {
         "extraction_mode": "TEXT",

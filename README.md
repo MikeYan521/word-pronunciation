@@ -5,7 +5,7 @@
 
 > 界面语言为中文，单词、音标等学习内容保留英文原文。
 
-![pages](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-100%20passed-brightgreen)
+![pages](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-102%20passed-brightgreen)
 
 ---
 
@@ -194,6 +194,17 @@ app/audio/providers/freedict.py   # Free Dictionary API（dictionaryapi.dev，MI
 要在 Pages 上跨设备使用账号，需把 Python 服务部署到可公网访问的 HTTPS 地址，并在
 `web/config.js` 中设置 `apiBase`。完整说明见 `DEPLOY.md`。
 
+## 5.3 自定义单词本
+
+* 「我的单词书」页面提供「+ 创建单词本」入口，支持填写名称与描述；
+* 可粘贴每行一个、空格/逗号/分号分隔的单词，保留首次出现的拼写并自动去重；
+* 支持拖拽或选择 TXT、DOCX、XLSX、CSV、PDF，单文件上限 20 MB；
+* DOCX/XLSX 在浏览器内直接解压并读取 XML，不依赖额外云端转换服务；
+* PDF 使用随项目发布的 PDF.js 提取文本层；没有可读文本的扫描版会明确提示，不生成错误词表；
+* 创建前可查看全部识别结果、手动添加、修改拼写和删除不需要的词；
+* 创建后的单词本自动生成「全部单词」章节，直接使用现有发音、循环播放、收藏、掌握和学习统计；
+* 本地 Python 版与 GitHub Pages 浏览器版均支持自定义单词本。
+
 ## 6. 跟读（预留）
 
 单词详情页已支持**录音 / 回放 / 与标准音对比播放**（`MediaRecorder`）。发音评估接口预留为
@@ -220,7 +231,7 @@ app/
   enrichment.py    批量补齐音标/释义（并发 + 缓存）
   audio/           发音提供者链 + 校验 + 缓存
 web/               无构建步骤的前端（hash 路由 + 响应式）
-tests/             100 个单元/集成测试
+tests/             102 个单元/集成测试
 tools/             命令行工具（见下）
 data/              运行数据：app.sqlite3、pdfs/、parsed/、audio/、ipa/
 ```
@@ -228,7 +239,7 @@ data/              运行数据：app.sqlite3、pdfs/、parsed/、audio/、ipa/
 ## 8. 命令行工具
 
 ```powershell
-python -m unittest discover -s tests -t .     # 运行全部测试（100 个）
+python -m unittest discover -s tests -t .     # 运行全部测试（102 个）
 python tools/make_sample_pdf.py               # 生成示例单词书 PDF
 python tools/parse_local_pdf.py book.pdf --ocr            # 解析并打印章节/词条摘要
 python tools/parse_local_pdf.py --textbook-id 5 --ocr     # 就地重新解析已有单词书

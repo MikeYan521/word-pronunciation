@@ -59,6 +59,7 @@ export const serverApi = {
   saveAccountState: (state) => request('POST', '/api/account/state', { state }),
 
   listTextbooks: () => request('GET', '/api/textbooks'),
+  createCustomWordbook: (payload) => request('POST', '/api/wordbooks/custom', payload),
   getTextbook: (id) => request('GET', `/api/textbooks/${id}`),
   preview: (id) => request('GET', `/api/textbooks/${id}/preview`),
   textbookStatus: (id) => request('GET', `/api/textbooks/${id}/status`),

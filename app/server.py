@@ -187,6 +187,19 @@ def api_textbooks(handler, **_) -> None:
     json_response(handler, {"textbooks": library.list_textbooks()})
 
 
+@route("POST", r"/api/wordbooks/custom")
+def api_custom_wordbook_create(handler, **_) -> None:
+    body = handler.read_json()
+    try:
+        result = library.create_custom_wordbook(
+            body.get("title"), body.get("description") or "", body.get("words") or [],
+        )
+    except ValueError as exc:
+        error(handler, str(exc))
+        return
+    json_response(handler, result, 201)
+
+
 @route("GET", r"/api/textbooks/(?P<textbook_id>\d+)")
 def api_textbook(handler, textbook_id: str) -> None:
     try:
@@ -206,7 +219,10 @@ def api_preview(handler, textbook_id: str) -> None:
 @route("PATCH", r"/api/textbooks/(?P<textbook_id>\d+)")
 def api_textbook_patch(handler, textbook_id: str) -> None:
     body = handler.read_json()
-    library.update_textbook(int(textbook_id), title=body.get("title"), status=body.get("status"))
+    library.update_textbook(
+        int(textbook_id), title=body.get("title"), status=body.get("status"),
+        description=body.get("description"),
+    )
     json_response(handler, library.get_textbook(int(textbook_id)))
 
 

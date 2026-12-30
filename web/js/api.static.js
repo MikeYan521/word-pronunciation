@@ -11,7 +11,7 @@ async function bookPayload(bookId) {
   const book = await store.getBook(bookId);
   if (!book) throw new Error("单词书不存在");
   const chapters = await store.listChapters(bookId);
-  return { ...book, chapters };
+  return { ...book, is_custom: book.source === "custom", chapters };
 }
 
 export const staticApi = {
@@ -65,6 +65,75 @@ export const staticApi = {
       out.push({ ...book, ...counters });
     }
     return { textbooks: out };
+  },
+
+  createCustomWordbook: async ({ title, description = "", words = [] } = {}) => {
+    const cleanTitle = String(title || "").trim();
+    const cleanDescription = String(description || "").trim();
+    if (!cleanTitle) throw new Error("请输入单词本名称");
+    if (cleanTitle.length > 120) throw new Error("单词本名称不能超过 120 个字符");
+    if (cleanDescription.length > 2000) throw new Error("单词本描述不能超过 2000 个字符");
+    const normalized = [];
+    const seen = new Set();
+    for (const item of words) {
+      const display = String(item?.display ?? item ?? "").trim();
+      if (!/^[A-Za-z]+(?:['’-][A-Za-z]+)*$/.test(display) || display.length > 48) continue;
+      if (display.length === 1 && !/^[ai]$/i.test(display)) continue;
+      const lemma = display.replace(/’/g, "'").toLowerCase();
+      if (seen.has(lemma)) continue;
+      seen.add(lemma);
+      normalized.push({ display, lemma });
+      if (normalized.length >= 5000) break;
+    }
+    if (!normalized.length) throw new Error("至少需要一个有效的英文单词");
+
+    const book = await store.createBook({
+      title: cleanTitle,
+      description: cleanDescription,
+      filename: "custom-wordlist",
+      page_count: 1,
+      scanned: false,
+      status: "parsed",
+      source: "custom",
+    });
+    const chapters = await store.replaceChapters(book.id, [{
+      title: "全部单词",
+      start_page: 1,
+      end_page: 1,
+      source: "manual",
+      confidence: "high",
+      evidence: [{ type: "custom_wordbook" }],
+      alerts: [],
+      extraction_mode: "entries",
+    }]);
+    const chapterId = chapters[0].id;
+    const links = [];
+    for (let index = 0; index < normalized.length; index += 1) {
+      const item = normalized[index];
+      const row = await store.upsertWord(book.id, {
+        lemma: item.lemma,
+        display: item.display,
+        in_dict: 0,
+        favorite: 0,
+        mastered: 0,
+      });
+      links.push({
+        word_id: row.id,
+        count: 1,
+        pages: [],
+        forms: {},
+        ordinal: index + 1,
+      });
+    }
+    await store.replaceLinks(chapterId, links);
+    await store.updateBookCounters(book.id, {
+      chapter_count: 1,
+      word_count: normalized.length,
+      learned_count: 0,
+      mastered_count: 0,
+      favorite_count: 0,
+    });
+    return { textbook: await bookPayload(book.id), created: true };
   },
 
   getTextbook: bookPayload,

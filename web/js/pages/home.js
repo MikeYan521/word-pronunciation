@@ -19,6 +19,9 @@ function bookCard(book, onChange) {
       el('span', { text: `${total} 词` }),
       el('span', { text: `已掌握 ${book.mastered_count || 0}` }),
     ]),
+    book.description
+      ? el('div', { class: 'book-description', text: book.description })
+      : null,
     progressBar(book.mastered_count || 0, total, 'green'),
     el('div', { class: 'book-card-foot' }, [
       el('span', { class: 'tiny muted', text: `已学习 ${learned} / ${total}` }),
@@ -43,6 +46,14 @@ function bookCard(book, onChange) {
       }),
     ]),
   ]);
+}
+
+function createWordbookButton(compact = false) {
+  return el('a', {
+    class: `btn primary create-wordbook-btn ${compact ? 'small' : ''}`,
+    href: '#/create-wordbook',
+    text: '+ 创建单词本',
+  });
 }
 
 function importPanel() {
@@ -142,7 +153,7 @@ async function renderHome(root) {
       list.append(el('div', { class: 'pixel-panel empty-panel' }, [
         el('div', { class: 'empty-mark', text: '◇' }),
         el('h3', { text: '还没有单词书' }),
-        el('p', { class: 'small muted', text: '导入一个词表 JSON 后，它会出现在这里。' }),
+        el('p', { class: 'small muted', text: '点击“+ 创建单词本”粘贴或上传自己的单词，也可以导入 JSON 词表。' }),
       ]));
     } else {
       books.forEach((book) => list.append(bookCard(book, load)));
@@ -155,6 +166,7 @@ async function renderHome(root) {
           el('span', { class: 'pixel-cube gold', 'aria-hidden': 'true' }),
           el('h2', { text: '我的单词书' }),
           el('span', { class: 'tag', text: `${books.length} BOOKS` }),
+          createWordbookButton(),
         ]),
         list,
       ]),
@@ -186,6 +198,7 @@ export async function renderBooks(root) {
         el('div', { class: 'eyebrow', text: 'BOOK ARCHIVE' }),
         el('h1', { text: '单词书' }),
       ]),
+      createWordbookButton(true),
     ]),
     list,
   );
